@@ -8,6 +8,7 @@ import { PlansAndModalitiesSection } from './components/PlansAndModalitiesSectio
 import { initialFlyerData } from './data/portfolioData';
 import { FlyerData, FlyerTheme, FlyerFormat } from './types';
 import { loadStoredFlyerConfig, saveFlyerConfig as persistFlyerConfig } from './lib/flyerStorage';
+import { trackInitialSessionVisit } from './lib/sheetsDb';
 
 // Secondary tabs and modals are code-split so the home page paints first.
 const PortfolioShowcase = lazy(() =>
@@ -82,6 +83,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    trackInitialSessionVisit();
     const onPopState = () => setActiveTabState(tabFromHash());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);

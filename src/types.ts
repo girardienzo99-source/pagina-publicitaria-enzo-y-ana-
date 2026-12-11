@@ -36,7 +36,16 @@ export interface FlyerData {
 export interface SystemModule {
   id: string;
   title: string;
-  rubro: 'gastronomia' | 'indumentaria' | 'saas-multirrubro' | 'servicios' | 'salud-estetica' | 'ferreteria-taller' | 'super-almacen';
+  rubro:
+    | 'gastronomia'
+    | 'personal-rrhh'
+    | 'webs-servicios'
+    | 'indumentaria'
+    | 'saas-multirrubro'
+    | 'servicios'
+    | 'salud-estetica'
+    | 'ferreteria-taller'
+    | 'super-almacen';
   subtitle: string;
   description: string;
   badge: string;

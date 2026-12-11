@@ -14,14 +14,14 @@ export const initialFlyerData: FlyerData = {
   location: 'Río Cuarto / Córdoba • Envíos e Instalación a todo el país',
   whatsappMessage: 'Hola Anahí y Enzo! Vi la web de Río Cuarto Web y quisiera consultar por un proyecto para mi negocio.',
   mainServices: [
-    'Diseño y Desarrollo de Páginas Web & Tiendas Online',
-    'Sistemas de Gestión Gastronómica (Comandas, Mesas, Delivery)',
+    'Páginas Web Comerciales, Landing Pages & Tiendas Online',
+    'Sistemas Gastronómicos, Cafeterías & Carta Digital QR',
+    'Control de Fichaje de Personal, Turnos & Liquidación de Horas',
     'Facturación Electrónica ARCA (ex AFIP) Automática A / B / C',
-    'Historias Clínicas Digitales & Turnos para Salud y Consultorios',
-    'Control de Stock e Inventario para Indumentaria y Calzado',
-    'Puntos de Venta (POS) y Facturación Rápida en Caja',
-    'ERP SaaS Multirrubro (Ferreterías, Talleres, Inmobiliarias)',
-    'Reportes de Ventas e Ingresos Diarios en Tiempo Real'
+    'Historias Clínicas Digitales & Turnero Online 24/7 para Salud',
+    'Control de Stock, Talles y Catálogo Web para Indumentaria',
+    'Puntos de Venta (POS) para Ferreterías, Repuestos y Supermercados',
+    'Sincronización en Tiempo Real con Google Sheets y Reportes'
   ],
   keyBenefits: [
     '100% Personalizado a la medida de tu negocio',
@@ -342,45 +342,153 @@ export const portfolioModules: SystemModule[] = [
         { id: 'm4', name: 'Facturación ARCA (ex AFIP)', category: 'Oficial', price: 'Incluido', status: 'Factura A, B y C automática', tag: 'ARCA' }
       ]
     }
+  },
+  {
+    id: 'fichaje-control-personal',
+    title: 'Control de Fichaje, Turnos & Horas de Personal',
+    rubro: 'personal-rrhh',
+    subtitle: 'Reloj de Ingreso/Egreso con PIN, Descansos & Sincronización con Google Sheets',
+    description: 'Sistema diseñado para controlar asistencia, puntualidad y liquidación exacta de horas del equipo en restaurantes, comercios, clínicas y empresas. Cada trabajador ficha con su PIN personal y la gerencia recibe el conteo diario automático en Google Sheets.',
+    badge: 'NUEVO • RRHH & PERSONAL',
+    imageUrl: sistemaGastronomicoLaptopImg,
+    screenshots: [
+      posGastronomicoImg
+    ],
+    features: [
+      'Reloj de Fichaje rápido con PIN individual y bloqueo de seguridad',
+      'Registro exacto de Ingreso, Inicio/Fin de Descanso y Egreso',
+      'Vista privada "Mis Horas" para cada trabajador (Hoy, Semana, Quincena, Mes)',
+      'Sincronización automática en vivo con planilla Google Sheets',
+      'Exportación directa de horas trabajadas a PDF y Excel/CSV sin errores'
+    ],
+    colorScheme: 'from-stone-900 via-emerald-950 to-stone-900',
+    mockUI: {
+      type: 'saas',
+      metrics: [
+        { label: 'En Turno Ahora', value: '8 Empleados', color: 'text-emerald-400' },
+        { label: 'Puntualidad Mes', value: '98.4%', color: 'text-amber-400' },
+        { label: 'Google Sheets', value: 'Sincronizado', color: 'text-cyan-400' }
+      ],
+      items: [
+        { id: 'fp1', name: 'Micaela R. — Turno Noche Salón', category: 'Ingreso 20:00 hs', price: '5 h 30 min', status: 'Jornada cerrada', tag: 'Sincronizado' },
+        { id: 'fp2', name: 'Sofía G. — Turno Mediodía & Noche', category: '2 Turnos Hoy', price: '9 h 30 min', status: 'Total día exacto', tag: 'PIN Verificado' },
+        { id: 'fp3', name: 'Lucas M. — Cocina Principal', category: 'Ingreso 19:45 hs', price: 'En curso', status: 'Trabajando', tag: 'Activo' },
+        { id: 'fp4', name: 'Reporte Quincenal Automático', category: 'Google Sheets + PDF', price: 'Listo', status: 'Cálculo al minuto', tag: 'Liquidación' }
+      ]
+    }
+  },
+  {
+    id: 'cafeteria-carta-qr',
+    title: 'Cafetería de Especialidad & Carta Digital QR',
+    rubro: 'gastronomia',
+    subtitle: 'Menú Interactivo Autogestionable, Pedidos a Mesa & Take-Away sin Comisiones',
+    description: 'Ideal para cafeterías, bares, heladerías y casas de comida. Tus clientes escanean el QR en la mesa o entran desde Instagram, ven fotos reales actualizadas al instante y envían su pedido directo a barra o WhatsApp sin intermediarios.',
+    badge: 'CAFETERÍAS & CARTA QR',
+    imageUrl: posGastronomicoImg,
+    screenshots: [
+      sistemaGastronomicoLaptopImg
+    ],
+    features: [
+      'Carta Digital QR ultrarrápida con fotos, promos y destacados del día',
+      'Cambio de precios y ocultar productos sin stock en 10 segundos desde el celular',
+      'Pedidos para Salón, Retiro en Mostrador (Take-Away) o Delivery propio',
+      'Cero comisiones por pedido: el 100% de la venta queda en tu comercio',
+      'Integrable con punto de venta, comanderas térmicas y facturación ARCA'
+    ],
+    colorScheme: 'from-amber-950 via-stone-900 to-neutral-900',
+    mockUI: {
+      type: 'resto',
+      metrics: [
+        { label: 'Escaneos Carta Hoy', value: '214 Visitas', color: 'text-amber-400' },
+        { label: 'Pedidos Directos', value: '46 Sin Comisión', color: 'text-emerald-400' },
+        { label: 'Actualización Carta', value: 'En Vivo', color: 'text-cyan-400' }
+      ],
+      items: [
+        { id: 'cf1', name: 'Combo Merienda Especialidad p/2', category: 'Promos Tarde', price: 'Destacado', status: 'Disponible', tag: 'Más pedido' },
+        { id: 'cf2', name: 'Flat White Doble + Medialunas Manteca', category: 'Cafetería', price: 'Carta QR', status: 'Disponible', tag: 'Especialidad' },
+        { id: 'cf3', name: 'Tostón Palta, Huevo Poché & Semillas', category: 'Brunch', price: 'Carta QR', status: 'Disponible', tag: 'Brunch' },
+        { id: 'cf4', name: 'Pedido Mesa 7 → Barra & Cocina', category: 'QR Salón', price: 'Instantáneo', status: 'En preparación', tag: 'Comanda' }
+      ]
+    }
+  },
+  {
+    id: 'webs-servicios-oficios',
+    title: 'Páginas Web Comerciales para Empresas, Oficios & Estudios',
+    rubro: 'webs-servicios',
+    subtitle: 'Sitios de Alta Conversión para Climatización, Gráficas, Arquitectura, Peluquerías y Profesionales',
+    description: 'Diseñamos la presencia digital profesional de tu empresa para que aparezcas en Google, generes confianza inmediata con tus trabajos realizados y conviertas visitas en pedidos concretos por WhatsApp todos los días.',
+    badge: 'WEBS COMERCIALES & SEO',
+    imageUrl: ferreteriaImg,
+    screenshots: [
+      sistemaGastronomicoLaptopImg
+    ],
+    features: [
+      'Diseño editorial premium adaptado 100% a celulares, tablets y computadoras',
+      'Formulario rápido de presupuesto y botones estratégicos a WhatsApp',
+      'Galería de trabajos realizados, antes/después y reseñas reales de clientes',
+      'Optimización SEO Local para posicionarse en búsquedas de Río Cuarto y la región',
+      'Medición de campañas publicitarias (Instagram Ads, Google y códigos QR)'
+    ],
+    colorScheme: 'from-emerald-950 via-stone-900 to-slate-950',
+    mockUI: {
+      type: 'saas',
+      metrics: [
+        { label: 'Velocidad Carga', value: '< 1.2 seg', color: 'text-emerald-400' },
+        { label: 'SEO Google Local', value: 'Optimizado', color: 'text-amber-400' },
+        { label: 'Consultas Directas', value: 'WhatsApp + CRM', color: 'text-cyan-400' }
+      ],
+      items: [
+        { id: 'ws1', name: 'Instalación & Service Refrigeración / Climatización', category: 'Servicios Técnicos', price: 'Landing Ventas', status: 'Captando clientes', tag: 'Oficios' },
+        { id: 'ws2', name: 'Imprenta, Gráfica & Cartelería Comercial', category: 'Catálogo + Cotizador', price: 'Web Comercial', status: 'Pedidos online', tag: 'Gráfica' },
+        { id: 'ws3', name: 'Estudio de Arquitectura & Constructora', category: 'Portafolio Obras', price: 'Web Corporativa', status: 'Proyectos HD', tag: 'Estudios' },
+        { id: 'ws4', name: 'Peluquería, Barbería & Centro de Estética', category: 'Web + Turnero 24/7', price: 'Agenda Online', status: 'Turnos automáticos', tag: 'Belleza' }
+      ]
+    }
   }
 ];
 
 export const industryOptions: IndustryOption[] = [
   {
     id: 'gastronomia',
-    name: 'Gastronomía (Resto, Bar, Pizzería, Cafetería)',
+    name: 'Gastronomía (Resto, Bar, Cafetería, Pizzería, Rotisería)',
     icon: 'Utensils',
-    recommendedFeatures: ['mesas', 'comandas', 'cocina', 'delivery', 'stock-ingredientes', 'caja']
+    recommendedFeatures: ['comandas-mesas', 'carta-qr-pedidos', 'pos-rapido', 'facturacion', 'fichaje-horas']
+  },
+  {
+    id: 'personal-rrhh',
+    name: 'Control de Personal, Fichaje de Ingreso/Egreso & Horas',
+    icon: 'Clock',
+    recommendedFeatures: ['fichaje-horas', 'multicaja-cloud']
+  },
+  {
+    id: 'webs-servicios',
+    name: 'Página Web Comercial (Oficios, Refrigeración, Gráfica, Estudios)',
+    icon: 'Globe',
+    recommendedFeatures: ['landing-web-seo', 'turnero-agenda']
   },
   {
     id: 'indumentaria',
-    name: 'Tienda de Ropa / Zapatillas / Calzado',
+    name: 'Tienda de Ropa / Zapatillas / Calzado / Accesorios',
     icon: 'ShoppingBag',
-    recommendedFeatures: ['matriz-talles', 'pos-rapido', 'stock-alertas', 'cupones', 'codigos-barras']
+    recommendedFeatures: ['control-stock', 'pos-rapido', 'carta-qr-pedidos', 'facturacion']
   },
   {
     id: 'ferreteria-taller',
-    name: 'Ferretería, Corralón o Taller Mecánico',
+    name: 'Ferretería, Repuestos, Corralón o Taller Mecánico',
     icon: 'Wrench',
-    recommendedFeatures: ['ordenes-trabajo', 'codigo-barras', 'mantenimiento', 'presupuestos', 'cuenta-corriente']
-  },
-  {
-    id: 'super-almacen',
-    name: 'Supermercado, Almacén o Minimarket',
-    icon: 'ShoppingCart',
-    recommendedFeatures: ['pos-rapido', 'lector-barras', 'balanza', 'vencimientos', 'caja-diaria']
+    recommendedFeatures: ['pos-rapido', 'control-stock', 'cuentas-corrientes', 'facturacion']
   },
   {
     id: 'salud-estetica',
-    name: 'Consultorio, Peluquería, Estética o Gym',
+    name: 'Consultorio Médico, Odontología, Peluquería o Estética',
     icon: 'Calendar',
-    recommendedFeatures: ['agenda-turnos', 'historia-cliente', 'recordatorios-whatsapp', 'pagos-mensuales']
+    recommendedFeatures: ['turnero-agenda', 'landing-web-seo', 'facturacion']
   },
   {
-    id: 'inmobiliaria-servicios',
-    name: 'Inmobiliaria, Expensas o Servicios Profesionales',
-    icon: 'Building',
-    recommendedFeatures: ['contratos', 'liquidacion-expensas', 'honorarios', 'documentos-pdf']
+    id: 'super-almacen',
+    name: 'Supermercado, Almacén, Pollería, Distribuidora o Kiosco',
+    icon: 'ShoppingCart',
+    recommendedFeatures: ['pos-rapido', 'control-stock', 'facturacion', 'cuentas-corrientes', 'multicaja-cloud']
   }
 ];
 

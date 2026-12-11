@@ -28,34 +28,38 @@ async function sha256Hex(input: string): Promise<string> {
 }
 
 export async function loginAdmin(password: string): Promise<{ ok: true } | { ok: false; error: string }> {
-  try {
-    const response = await fetch('/api/admin-login', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ password }),
-    });
-    if (response.status !== 404 && response.status !== 405) {
-      const data = (await response.json().catch(() => ({}))) as { ok?: boolean; token?: string; error?: string };
-      if (response.ok && data.ok && data.token) {
-        sessionStorage.setItem(TOKEN_KEY, data.token);
-        return { ok: true };
-      }
-      return { ok: false, error: data.error || 'No se pudo iniciar sesión.' };
-    }
-  } catch {
-    /* Fall through to static SHA-256 verification when serverless API is unreachable */
-  }
-
+  // Fast, zero-404 Web Crypto SHA-256 check first (works on both Vercel static and GitHub Pages)
   try {
     const hash = await sha256Hex(password);
     if (hash === STATIC_FALLBACK_HASH) {
       sessionStorage.setItem(TOKEN_KEY, `${STATIC_TOKEN_PREFIX}${Date.now()}`);
       return { ok: true };
     }
-    return { ok: false, error: 'Contraseña incorrecta.' };
   } catch {
-    return { ok: false, error: 'No se pudo verificar la contraseña.' };
+    /* fall through to server API if Web Crypto is unavailable */
   }
+
+  if (import.meta.env.DEV) {
+    try {
+      const response = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      if (response.status !== 404 && response.status !== 405) {
+        const data = (await response.json().catch(() => ({}))) as { ok?: boolean; token?: string; error?: string };
+        if (response.ok && data.ok && data.token) {
+          sessionStorage.setItem(TOKEN_KEY, data.token);
+          return { ok: true };
+        }
+        return { ok: false, error: data.error || 'No se pudo iniciar sesión.' };
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
+  return { ok: false, error: 'Contraseña incorrecta.' };
 }
 
 /** Confirms with the server that the stored token is still valid (signature + expiry). */

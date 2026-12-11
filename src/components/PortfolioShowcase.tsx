@@ -10,11 +10,14 @@ import {
   Grid, 
   Activity, 
   Wrench, 
-  ShoppingCart
+  ShoppingCart,
+  Clock,
+  Globe
 } from 'lucide-react';
 import { portfolioModules } from '../data/portfolioData';
 import { SystemModule } from '../types';
 import { getWhatsAppUrl } from '../lib/whatsapp';
+import { trackAdEvent } from '../lib/sheetsDb';
 import { RoiCalculatorSection } from './RoiCalculatorSection';
 import { TestimonialsSection } from './TestimonialsSection';
 
@@ -89,20 +92,27 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ phone, onO
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-6 border-t border-stone-200">
           {[
-            { id: 'todos', label: 'Todos los Programas', icon: Layers },
-            { id: 'gastronomia', label: 'Gastronomía & Restos', icon: Utensils },
+            { id: 'todos', label: 'Todos los Sistemas', icon: Layers },
+            { id: 'gastronomia', label: 'Gastronomía, Cafés & Carta QR', icon: Utensils },
+            { id: 'personal-rrhh', label: 'Fichaje & Control de Horas', icon: Clock },
+            { id: 'webs-servicios', label: 'Webs Empresas & Oficios', icon: Globe },
             { id: 'indumentaria', label: 'Tiendas de Ropa', icon: ShoppingBag },
             { id: 'salud-estetica', label: 'Salud & Consultorios', icon: Activity },
-            { id: 'ferreteria-taller', label: 'Ferretería & Taller', icon: Wrench },
+            { id: 'ferreteria-taller', label: 'Ferretería, Repuestos & Taller', icon: Wrench },
             { id: 'super-almacen', label: 'Supermercado & Almacén', icon: ShoppingCart },
-            { id: 'saas-multirrubro', label: 'ERP Multirrubro (+14 Rubros)', icon: Grid }
+            { id: 'saas-multirrubro', label: 'ERP Multirrubro', icon: Grid }
           ].map(cat => {
             const Icon = cat.icon;
             const isActive = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  const first = cat.id === 'todos' ? portfolioModules[0] : portfolioModules.find(m => m.rubro === cat.id);
+                  if (first) setSelectedModule(first);
+                  trackAdEvent('filtro_proyectos', cat.label);
+                }}
                 className={`flex items-center space-x-2 px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                   isActive
                     ? 'bg-[#4a5d4a] text-white shadow-md'

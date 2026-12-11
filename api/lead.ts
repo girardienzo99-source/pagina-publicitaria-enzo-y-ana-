@@ -14,10 +14,13 @@
 const DEFAULT_NOTIFY_EMAIL = 'enzogirardi84@gmail.com';
 const SITE_URL = process.env.SITE_URL || 'https://riocuarto-web.online';
 
-type LeadSource = 'cotizador' | 'propuesta' | 'contacto';
+type LeadSource = 'portada' | 'cotizador' | 'propuesta' | 'contacto';
 
 interface Lead {
+  id: string;
   source: LeadSource;
+  channel: string;
+  campaign: string;
   business: string;
   contact: string;
   industry: string;
@@ -90,7 +93,7 @@ async function readJson<T = Record<string, unknown>>(request: Request, maxBytes 
 }
 
 function parseLead(body: Record<string, unknown>): Lead | { error: string } {
-  const source = ['cotizador', 'propuesta', 'contacto'].includes(body.source as string)
+  const source = ['portada', 'cotizador', 'propuesta', 'contacto'].includes(body.source as string)
     ? (body.source as LeadSource)
     : 'contacto';
 
@@ -99,14 +102,17 @@ function parseLead(body: Record<string, unknown>): Lead | { error: string } {
     : [];
 
   const lead: Lead = {
+    id: cleanText(body.id, 80) || `lead-${Date.now()}`,
     source,
+    channel: cleanText(body.channel, 60) || 'directo',
+    campaign: cleanText(body.campaign, 120),
     business: cleanText(body.business, 120),
     contact: cleanText(body.contact, 160),
     industry: cleanText(body.industry, 80),
     features,
     timeline: cleanText(body.timeline, 60),
     notes: cleanText(body.notes, 2000),
-    estimate: cleanText(body.estimate, 120),
+    estimate: cleanText(body.estimate, 120) || 'Consultar',
     page: cleanText(body.page, 200),
   };
 
@@ -118,18 +124,21 @@ function parseLead(body: Record<string, unknown>): Lead | { error: string } {
 
 function leadSummaryLines(lead: Lead): [string, string][] {
   const sourceLabel: Record<LeadSource, string> = {
+    portada: 'Formulario rápido en Portada',
     cotizador: 'Cotizador interactivo',
     propuesta: 'Generador de propuesta PDF',
     contacto: 'Formulario de contacto',
   };
   const rows: [string, string][] = [
     ['Origen', sourceLabel[lead.source]],
+    ['Canal Publicidad', lead.channel || 'directo'],
+    ['Campaña UTM', lead.campaign || '—'],
     ['Negocio', lead.business || '—'],
     ['Contacto', lead.contact || '—'],
     ['Rubro', lead.industry || '—'],
     ['Módulos', lead.features.length ? lead.features.join(', ') : '—'],
     ['Plazo', lead.timeline || '—'],
-    ['Estimación', lead.estimate || '—'],
+    ['Modalidad', lead.estimate || 'Consultar'],
     ['Notas', lead.notes || '—'],
   ];
   return rows;
@@ -187,6 +196,33 @@ async function sendViaTelegram(lead: Lead): Promise<boolean> {
   return res.ok;
 }
 
+async function sendViaGoogleSheets(lead: Lead): Promise<boolean> {
+  const webhook = process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
+  if (!webhook) return false;
+  const res = await fetch(webhook, {
+    method: 'POST',
+    headers: { 'content-type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      action: 'upsert_lead',
+      data: {
+        id: lead.id,
+        status: 'Nuevo',
+        source: lead.source,
+        channel: lead.channel,
+        campaign: lead.campaign,
+        business: lead.business,
+        contact: lead.contact,
+        industry: lead.industry,
+        features: lead.features,
+        timeline: lead.timeline,
+        estimate: lead.estimate,
+        notes: lead.notes,
+      },
+    }),
+  });
+  return res.ok;
+}
+
 export async function POST(request: Request): Promise<Response> {
   const ip = clientIp(request);
   if (!rateLimit(`lead:${ip}`, 5, 10 * 60 * 1000)) {
@@ -207,7 +243,7 @@ export async function POST(request: Request): Promise<Response> {
     .map(e => e.trim())
     .filter(Boolean);
 
-  const tasks: Promise<boolean>[] = [sendViaTelegram(parsed)];
+  const tasks: Promise<boolean>[] = [sendViaTelegram(parsed), sendViaGoogleSheets(parsed)];
   tasks.push(
     process.env.RESEND_API_KEY
       ? sendViaResend(parsed, recipients)

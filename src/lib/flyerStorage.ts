@@ -1,6 +1,6 @@
 import type { FlyerData } from '../types';
+import { syncFlyerConfigToSheets } from './sheetsDb';
 
-/** Without a database, admin edits are kept in this browser's localStorage. */
 const STORAGE_KEY = 'rcw_flyer_config_v1';
 
 export function loadStoredFlyerConfig(defaults: FlyerData): FlyerData {
@@ -17,6 +17,7 @@ export function loadStoredFlyerConfig(defaults: FlyerData): FlyerData {
 export function saveFlyerConfig(data: FlyerData): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    syncFlyerConfigToSheets(data);
     return true;
   } catch {
     return false;

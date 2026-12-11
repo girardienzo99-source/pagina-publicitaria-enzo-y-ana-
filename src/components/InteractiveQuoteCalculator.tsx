@@ -54,7 +54,31 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
       id: 'comandas-mesas', 
       label: 'Comandas & Mapa de Mesas Gastronómico', 
       desc: 'Mozos en turno con tablet y despacho instantáneo en cocina.',
-      didacticNote: '💡 Los mozos cargan el pedido desde la mesa y el ticket sale impreso en cocina en 1 sec.'
+      didacticNote: '💡 Los mozos cargan el pedido desde la mesa y el ticket sale impreso en cocina al instante.'
+    },
+    { 
+      id: 'carta-qr-pedidos', 
+      label: 'Carta Digital QR / Catálogo Online con Pedidos a WhatsApp', 
+      desc: 'Actualizá precios y productos en 10 segundos desde el celular, sin comisiones.',
+      didacticNote: '💡 Tus clientes arman su pedido solos desde el celular y te llega listo para preparar.'
+    },
+    { 
+      id: 'fichaje-horas', 
+      label: 'Reloj de Fichaje de Personal & Cálculo de Horas en Google Sheets', 
+      desc: 'Ingreso, descansos y salida con PIN personal + liquidación exacta de horas.',
+      didacticNote: '💡 Olvidate de sumar horas a mano: cada fichaje impacta en vivo en tu planilla de Google Sheets.'
+    },
+    { 
+      id: 'landing-web-seo', 
+      label: 'Página Web Comercial de Alta Conversión + Posicionamiento Google', 
+      desc: 'Diseño profesional para servicios, oficios, empresas y estudios.',
+      didacticNote: '💡 Generá confianza inmediata y captá clientes nuevos que buscan tu servicio en Google o Instagram.'
+    },
+    { 
+      id: 'turnero-agenda', 
+      label: 'Turnero Online 24/7, Fichas de Clientes & Recordatorios', 
+      desc: 'Agenda autogestionable para consultorios, odontología, estética y servicios.',
+      didacticNote: '💡 Reducí ausencias y dejá de perder horas contestando turnos manualmente por chat.'
     },
     { 
       id: 'facturacion', 
@@ -65,14 +89,14 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
     { 
       id: 'cuentas-corrientes', 
       label: 'Cuentas Corrientes & Clientes Frecuentes', 
-      desc: 'Historial de fiados, saldos, límites de crédito y cobranzas.',
+      desc: 'Historial de saldos, límites de crédito, presupuestos PDF y cobranzas.',
       didacticNote: '💡 Llevá el control de lo que te debe cada cliente al centavo sin anotar en cuadernos.'
     },
     { 
       id: 'multicaja-cloud', 
-      label: 'Múltiples Cajas y Sincronización en la Nube', 
-      desc: 'Monitoreá las ventas en vivo desde tu celular en cualquier lugar.',
-      didacticNote: '💡 Mirá el cierre de caja de tu local desde tu casa en tiempo real.'
+      label: 'Múltiples Cajas, Sucursales y Control desde el Celular', 
+      desc: 'Monitoreá las ventas y reportes en vivo desde cualquier lugar.',
+      didacticNote: '💡 Mirá el cierre de caja de tu negocio desde tu casa en tiempo real.'
     }
   ];
 
@@ -86,10 +110,13 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
     }
   };
 
-  // Dynamic estimate formulas
-  const baseCostPerFeature = 55000;
-  const estimatedDays = Math.max(3, selectedFeatures.length * 2.2);
-  const estimatedPriceBase = 180000 + (selectedFeatures.length * baseCostPerFeature);
+  const estimatedDays = Math.max(3, Math.round(selectedFeatures.length * 1.8));
+  const recommendedModalidad =
+    selectedFeatures.length <= 2
+      ? 'Plan Inicial Pyme'
+      : selectedFeatures.includes('facturacion') || selectedFeatures.includes('comandas-mesas') || selectedFeatures.length <= 4
+        ? 'Plan Pro Multicaja & ARCA'
+        : 'Software a Medida Exclusivo';
 
   const handleSubmit = () => {
     if (isSubmitting) return;
@@ -108,7 +135,7 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
       features: availableFeatures.filter(f => selectedFeatures.includes(f.id)).map(f => f.label),
       timeline,
       notes: additionalNotes,
-      estimate: `~$${estimatedPriceBase.toLocaleString('es-AR')} ARS / ~${Math.round(estimatedDays)} días`,
+      estimate: `${recommendedModalidad} (~${estimatedDays} días)`,
       website: honeypot,
     }).finally(() => setIsSubmitting(false));
   };
@@ -119,15 +146,15 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
       .map(f => `• ${f.label}`)
       .join('\n');
 
-    let text = `Hola Anahí y Enzo! Estuve en el Cotizador Interactivo de Río Cuarto Web y armé la siguiente estimación para mi negocio:\n\n`;
+    let text = `Hola Anahí y Enzo! Estuve en el Cotizador Interactivo de Río Cuarto Web y quisiera pedir presupuesto para mi negocio:\n\n`;
     if (clientBusiness) text += `🏢 *Negocio:* ${clientBusiness}\n`;
     if (clientContact) text += `👤 *Contacto:* ${clientContact}\n`;
     text += `📌 *Rubro:* ${currentIndustryObj.name}\n`;
-    text += `⚙️ *Funciones Seleccionadas:*\n${selectedFeatureLabels || '• A definir con Anahí y Enzo'}\n\n`;
-    text += `⏱️ *Plazo Estimado:* ~${Math.round(estimatedDays)} días hábiles\n`;
-    text += `💰 *Presupuesto Estimado:* ~$${estimatedPriceBase.toLocaleString('es-AR')} ARS (Pago Único)\n`;
+    text += `⚙️ *Módulos Seleccionados:*\n${selectedFeatureLabels || '• A definir con Anahí y Enzo'}\n\n`;
+    text += `📦 *Modalidad Sugerida:* ${recommendedModalidad}\n`;
+    text += `⏱️ *Plazo Estimado:* ~${estimatedDays} días hábiles\n`;
     if (additionalNotes) text += `📝 *Notas adicionales:* ${additionalNotes}\n`;
-    text += `\n¿Cuándo podríamos coordinar una demo para ajustar los detalles?`;
+    text += `\n¿Me podrían pasar presupuesto y coordinar una demo sin cargo?`;
 
     return text;
   };
@@ -467,9 +494,9 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
                 </div>
 
                 <div className="flex justify-between border-t border-stone-200 pt-2 font-mono">
-                  <span className="text-[#1e1b1b]/70 font-bold">Inversión Proyectada:</span>
+                  <span className="text-[#1e1b1b]/70 font-bold">Modalidad Sugerida:</span>
                   <span className="text-[#4a5d4a] font-bold text-sm">
-                    ~${estimatedPriceBase.toLocaleString('es-AR')} ARS <span className="text-[10px] font-sans text-stone-500">(Pago Único)</span>
+                    {recommendedModalidad} <span className="text-[10px] font-sans text-stone-500">(Presupuesto sin cargo)</span>
                   </span>
                 </div>
               </div>
@@ -549,11 +576,15 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
             <div className="p-3.5 rounded-xl bg-[#fcf9f8] border border-stone-200 space-y-1 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-stone-600">Plazo Estimado:</span>
-                <span className="text-[#1e1b1b] font-bold">~{Math.round(estimatedDays)} Días Hábiles</span>
+                <span className="text-[#1e1b1b] font-bold">~{estimatedDays} Días Hábiles</span>
               </div>
               <div className="flex items-center justify-between pt-1 border-t border-stone-200">
-                <span className="text-stone-600">Inversión Est.:</span>
-                <span className="text-[#4a5d4a] font-bold text-sm">~${estimatedPriceBase.toLocaleString('es-AR')} ARS</span>
+                <span className="text-stone-600">Modalidad:</span>
+                <span className="text-[#4a5d4a] font-bold text-xs">{recommendedModalidad}</span>
+              </div>
+              <div className="flex items-center justify-between pt-1 border-t border-stone-200">
+                <span className="text-stone-600">Presupuesto:</span>
+                <span className="text-[#4a5d4a] font-bold text-xs">Consultar sin cargo</span>
               </div>
             </div>
 

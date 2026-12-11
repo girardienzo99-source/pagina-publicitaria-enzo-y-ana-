@@ -15,14 +15,21 @@ import {
   MessagesSquare,
   FileText,
   Settings2,
-  Rocket
+  Rocket,
+  Clock,
+  Globe,
+  QrCode,
+  Stethoscope,
+  ShoppingBag
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../lib/whatsapp';
+import { trackAdEvent } from '../lib/sheetsDb';
 import { GastronomicVideoPlayer } from './GastronomicVideoPlayer';
 import { PromoVideoSection } from './PromoVideoSection';
 import { PlansAndModalitiesSection } from './PlansAndModalitiesSection';
 import { TestimonialsSection } from './TestimonialsSection';
 import { FaqAccordionSection } from './FaqAccordionSection';
+import { QuickLeadFormSection } from './QuickLeadFormSection';
 import sistemaGastronomicoLaptopImg from '../assets/sistema_gastronomico_laptop.webp';
 import posGastronomicoImg from '../assets/pos_gastronomico.webp';
 import ferreteriaImg from '../assets/ferreteria.webp';
@@ -103,19 +110,18 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg text-[#1e1b1b]/75 leading-relaxed max-w-lg">
-              Punto de venta, control de stock, facturación ARCA y catálogo web para comercios, gastronomía y pymes.
+              Punto de venta, stock, facturación ARCA, carta digital QR, control de fichaje de personal y páginas web comerciales.
               Sin comisiones por venta y con soporte directo de quienes lo programan.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href={whatsappEnzoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#solicitar-demo"
+                onClick={() => trackAdEvent('clic_hero_formulario', 'Botón Pedir Presupuesto Hero')}
                 className="bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white px-7 py-4 min-h-[48px] rounded-sm font-semibold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg inline-flex items-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                Pedir presupuesto
+                Pedir demo / presupuesto
               </a>
               {onNavigateToPortfolio ? (
                 <button
@@ -349,6 +355,88 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
           </div>
         </div>
 
+        {/* Nuevas Líneas & Rubros Especializados */}
+        <div className="pt-6 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4a5d4a]">
+              Más desarrollos a medida
+            </span>
+            <h3 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1e1b1b]">
+              Soluciones específicas para cada rubro.
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                icon: Clock,
+                badge: 'NUEVO',
+                title: 'Fichaje & Control de Horas de Personal',
+                desc: 'Reloj de ingreso, pausas y salida con PIN individual, vista "Mis Horas" para empleados y liquidación automática en vivo en Google Sheets.'
+              },
+              {
+                icon: QrCode,
+                badge: 'GASTRONOMÍA & CAFÉS',
+                title: 'Cafeterías, Bares & Carta Digital QR',
+                desc: 'Menú QR interactivo autoadministrable en 10 segundos desde el celular, pedidos de salón, retiro y delivery sin pagar comisiones.'
+              },
+              {
+                icon: Globe,
+                badge: 'EMPRESAS & OFICIOS',
+                title: 'Páginas Web Comerciales & Posicionamiento',
+                desc: 'Sitios profesionales para refrigeración, gráficas, estudios de arquitectura, peluquerías y empresas que buscan captar clientes en Google e Instagram.'
+              },
+              {
+                icon: ShoppingBag,
+                badge: 'MODA & COMERCIOS',
+                title: 'Indumentaria, Calzado & Catálogo Web',
+                desc: 'Matriz exacta de talles y colores, códigos de barras, catálogo online sincronizado con el stock del local y pedidos directos a WhatsApp.'
+              },
+              {
+                icon: Stethoscope,
+                badge: 'SALUD & ESTÉTICA',
+                title: 'Turnero Online 24/7 & Historias Clínicas',
+                desc: 'Agenda de turnos autogestionable para consultorios, odontología y centros de estética con fichas digitales y recordatorios.'
+              },
+              {
+                icon: Wrench,
+                badge: 'REPUESTOS & TALLERES',
+                title: 'Casas de Repuestos, Talleres & Distribuidoras',
+                desc: 'Buscador rápido de artículos, cuentas corrientes de clientes, órdenes de reparación por patente y presupuestos en PDF.'
+              }
+            ].map(item => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:border-[#4a5d4a]/50 hover:shadow-lg transition flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="w-10 h-10 rounded-xl bg-[#4a5d4a]/10 text-[#4a5d4a] flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#4a5d4a]/10 text-[#4a5d4a] text-[10px] font-bold uppercase tracking-wider">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <h4 className="font-editorial text-xl font-bold text-[#1e1b1b]">{item.title}</h4>
+                    <p className="text-xs sm:text-sm text-[#1e1b1b]/70 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <a
+                    href="#solicitar-demo"
+                    onClick={() => trackAdEvent('clic_rubro_home', item.title)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#4a5d4a] hover:underline pt-1"
+                  >
+                    <span>Consultar por este sistema</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
       </section>
 
       {/* ========================================================
@@ -386,6 +474,11 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
       </section>
 
       {/* ========================================================
+          5.b FORMULARIO RÁPIDO DE DEMO / PRESUPUESTO (CONECTADO A SHEETS)
+      ======================================================== */}
+      <QuickLeadFormSection />
+
+      {/* ========================================================
           6. TESTIMONIOS
       ======================================================== */}
       <section id="testimonios">
@@ -419,6 +512,7 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
               href={whatsappAnahiUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackAdEvent('clic_whatsapp_anahi', 'CTA Final Portada')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-[#2f3d2f] hover:bg-[#f3efe9] px-7 py-4 min-h-[48px] rounded-sm font-bold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg"
             >
               <MessageCircle className="w-4 h-4" />
@@ -428,6 +522,7 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
               href={whatsappEnzoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackAdEvent('clic_whatsapp_enzo', 'CTA Final Portada')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/70 text-white hover:bg-white/10 px-7 py-4 min-h-[48px] rounded-sm font-bold text-xs sm:text-sm uppercase tracking-wider transition"
             >
               <MessageCircle className="w-4 h-4" />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageCircle, Mail } from 'lucide-react';
 import { getWhatsAppUrl, OFFICIAL_PHONE_FORMATTED } from '../lib/whatsapp';
+import { trackAdEvent } from '../lib/sheetsDb';
 
 interface DirectContactBarProps {
   phone: string;
@@ -42,6 +43,7 @@ export const DirectContactBar: React.FC<DirectContactBarProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackAdEvent('clic_whatsapp_barra', 'Barra flotante inferior')}
             className="relative group flex items-center space-x-2 px-4 min-h-[44px] rounded-xl bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white font-bold text-xs sm:text-sm shadow-md transition-all transform hover:scale-[1.02] active:scale-[0.98]"
           >
             <MessageCircle className="w-4 h-4 fill-white text-[#4a5d4a] shrink-0" />

@@ -11,15 +11,23 @@ import {
   UserCheck,
   ShieldAlert,
   LogOut,
-  Inbox,
   Loader2,
   Eye,
   EyeOff,
+  Users,
+  QrCode,
+  Database,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { FlyerEditor } from './FlyerEditor';
 import { PremiumFlyerCard } from './PremiumFlyerCard';
 import { FlyerData, FlyerTheme, FlyerFormat } from '../types';
 import { clearAdminToken, loginAdmin, verifyAdminSession } from '../lib/adminAuth';
+import { AdminCrmTab } from './admin/AdminCrmTab';
+import { AdminCampaignsTab } from './admin/AdminCampaignsTab';
+import { AdminFlyerPresetsAndCopy } from './admin/AdminFlyerPresetsAndCopy';
+import { AdminSheetsConnectorTab } from './admin/AdminSheetsConnectorTab';
+import { pullAllFromSheets } from '../lib/sheetsDb';
 
 interface AdminToolsPanelProps {
   flyerData: FlyerData;
@@ -33,6 +41,8 @@ interface AdminToolsPanelProps {
   onOpenPdfCatalog: () => void;
   onOpenProposalModal: () => void;
 }
+
+type AdminSection = 'crm' | 'flyers' | 'campaigns' | 'sheets';
 
 const FORMAT_OPTIONS: { id: FlyerFormat; label: string }[] = [
   { id: 'poster-story', label: 'Story 9:16' },
@@ -84,7 +94,9 @@ const AdminLogin: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) => {
 
         <div className="space-y-2">
           <h1 className="font-editorial text-2xl font-bold">Acceso administrativo</h1>
-          <p className="text-sm text-stone-600">Ingresá la contraseña del equipo para editar el anuncio y generar propuestas.</p>
+          <p className="text-sm text-stone-600">
+            Ingresá la contraseña del equipo para abrir el CRM, publicidad, flyers HD y base de datos Google Sheets.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
@@ -131,14 +143,14 @@ const AdminLogin: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) => {
           <button
             type="submit"
             disabled={isSubmitting || !password.trim()}
-            className="w-full py-3.5 px-4 bg-[#4a5d4a] hover:bg-[#3b4b3b] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-wider rounded-sm shadow-md transition flex items-center justify-center gap-2"
+            className="w-full py-3.5 px-4 bg-[#4a5d4a] hover:bg-[#3b4b3b] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-wider rounded-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             <span>{isSubmitting ? 'Verificando…' : 'Ingresar'}</span>
           </button>
         </form>
 
-        <p className="text-[11px] text-stone-500">Río Cuarto Web • Acceso privado del equipo</p>
+        <p className="text-[11px] text-stone-500">Río Cuarto Web • Central de Publicidad &amp; CRM</p>
       </motion.div>
     </div>
   );
@@ -157,6 +169,7 @@ export const AdminToolsPanel: React.FC<AdminToolsPanelProps> = ({
   onOpenProposalModal,
 }) => {
   const [authState, setAuthState] = useState<AuthState>('checking');
+  const [activeSection, setActiveSection] = useState<AdminSection>('crm');
 
   useEffect(() => {
     let active = true;
@@ -167,6 +180,13 @@ export const AdminToolsPanel: React.FC<AdminToolsPanelProps> = ({
       active = false;
     };
   }, []);
+
+  // Automatically pull fresh data from Google Sheets when admin unlocks if webhook is configured
+  useEffect(() => {
+    if (authState === 'unlocked') {
+      void pullAllFromSheets();
+    }
+  }, [authState]);
 
   const handleLogout = () => {
     clearAdminToken();
@@ -186,144 +206,189 @@ export const AdminToolsPanel: React.FC<AdminToolsPanelProps> = ({
     return <AdminLogin onSuccess={() => setAuthState('unlocked')} />;
   }
 
+  const navItems: { id: AdminSection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'crm', label: 'CRM & Prospección', icon: Users },
+    { id: 'flyers', label: 'Flyers PNG & Textos Redes', icon: ImageIcon },
+    { id: 'campaigns', label: 'Campañas QR & Analítica', icon: QrCode },
+    { id: 'sheets', label: 'Base de Datos Sheets', icon: Database },
+  ];
+
   return (
-    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-8 font-montserrat text-[#1e1b1b]">
+    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 font-montserrat text-[#1e1b1b]">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-stone-300 rounded-3xl p-6 sm:p-8 shadow-xl">
-        <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#4a5d4a]/15 border border-[#4a5d4a]/30 flex items-center justify-center text-[#4a5d4a] shadow-sm">
-            <Settings className="w-6 h-6" aria-hidden="true" />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-editorial text-2xl font-bold">Panel de administración</h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#4a5d4a]/15 text-[#4a5d4a] border border-[#4a5d4a]/30 font-bold text-[10px] uppercase flex items-center space-x-1">
-                <UserCheck className="w-3 h-3" aria-hidden="true" />
-                <span>Sesión activa</span>
-              </span>
+      <div className="bg-white border border-stone-300 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#4a5d4a]/15 border border-[#4a5d4a]/30 flex items-center justify-center text-[#4a5d4a] shadow-sm">
+              <Settings className="w-6 h-6" aria-hidden="true" />
             </div>
-            <p className="text-xs text-stone-600">Editor del anuncio publicitario y generación de propuestas PDF</p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-editorial text-2xl font-bold">Central de Publicidad &amp; CRM</h1>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#4a5d4a]/15 text-[#4a5d4a] border border-[#4a5d4a]/30 font-bold text-[10px] uppercase flex items-center space-x-1">
+                  <UserCheck className="w-3 h-3" aria-hidden="true" />
+                  <span>Anahí &amp; Enzo</span>
+                </span>
+              </div>
+              <p className="text-xs text-stone-600">
+                Consultas, prospección local, flyers descargables en PNG, códigos QR medibles y base de datos Google Sheets.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={onOpenProposalModal}
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white font-bold text-xs uppercase tracking-wider shadow-md transition cursor-pointer"
+            >
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>Crear propuesta PDF</span>
+            </button>
+            <button
+              onClick={onOpenPdfCatalog}
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-white hover:bg-stone-50 font-bold text-xs uppercase tracking-wider border border-stone-300 shadow-sm transition cursor-pointer"
+            >
+              <Printer className="w-4 h-4" aria-hidden="true" />
+              <span>Catálogo PDF</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs uppercase tracking-wider border border-stone-300 cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+              <span>Salir</span>
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={onOpenProposalModal}
-            className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white font-bold text-xs uppercase tracking-wider shadow-md transition"
-          >
-            <FileText className="w-4 h-4" aria-hidden="true" />
-            <span>Crear propuesta PDF</span>
-          </button>
-          <button
-            onClick={onOpenPdfCatalog}
-            className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-white hover:bg-stone-50 font-bold text-xs uppercase tracking-wider border border-stone-300 shadow-sm transition"
-          >
-            <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>Ver catálogo PDF</span>
-          </button>
-          <button
-            onClick={handleLogout}
-            className="flex items-center space-x-2 px-4 py-2.5 rounded-sm bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs uppercase tracking-wider border border-stone-300"
-          >
-            <LogOut className="w-4 h-4" aria-hidden="true" />
-            <span>Salir</span>
-          </button>
+        {/* Section Tabs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-4 border-t border-stone-200">
+          {navItems.map(item => {
+            const Icon = item.icon;
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveSection(item.id)}
+                className={`py-3 px-3 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border transition cursor-pointer ${
+                  active
+                    ? 'bg-[#4a5d4a] text-white border-[#4a5d4a] shadow-md'
+                    : 'bg-[#fcf9f8] text-[#1e1b1b]/80 border-stone-200 hover:bg-stone-100'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="truncate">{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Where leads go now */}
-      <div className="flex items-start gap-3 bg-[#4a5d4a]/5 border border-[#4a5d4a]/25 rounded-2xl p-5 text-sm">
-        <Inbox className="w-5 h-5 text-[#4a5d4a] shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="text-stone-700">
-          <strong className="text-[#1e1b1b]">Consultas de clientes:</strong> cada vez que alguien usa el cotizador o genera una
-          propuesta, llega un aviso automático al correo del equipo (y a Telegram si está configurado), además del mensaje de WhatsApp.
-        </p>
-      </div>
+      {/* SECTION 1: CRM & PROSPECTING */}
+      {activeSection === 'crm' && <AdminCrmTab />}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Editor */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="bg-white border border-stone-300 rounded-3xl p-6 space-y-4 shadow-md">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h2 className="text-xs font-bold uppercase text-[#4a5d4a] tracking-wider flex items-center space-x-2">
-                <Palette className="w-4 h-4" aria-hidden="true" />
-                <span>Estilo y formato</span>
-              </h2>
-              <Sparkles className="w-4 h-4 text-[#4a5d4a]" aria-hidden="true" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <fieldset>
-                <legend className="block font-bold text-stone-700 mb-1.5">Formato de imagen</legend>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {FORMAT_OPTIONS.map(fmt => (
-                    <button
-                      key={fmt.id}
-                      type="button"
-                      onClick={() => setFormat(fmt.id)}
-                      aria-pressed={format === fmt.id}
-                      className={`py-2 px-2 rounded-sm font-bold border transition ${
-                        format === fmt.id
-                          ? 'bg-[#4a5d4a] text-white border-[#4a5d4a]'
-                          : 'bg-[#fcf9f8] text-stone-800 border-stone-300 hover:bg-stone-100'
-                      }`}
-                    >
-                      {fmt.label}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend className="block font-bold text-stone-700 mb-1.5">Tema de color</legend>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {THEME_OPTIONS.map(t => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setTheme(t.id)}
-                      aria-pressed={theme === t.id}
-                      className={`py-2 px-2 rounded-sm font-bold border transition ${
-                        theme === t.id
-                          ? 'bg-[#4a5d4a] text-white border-[#4a5d4a]'
-                          : 'bg-[#fcf9f8] text-stone-800 border-stone-300 hover:bg-stone-100'
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
-          </div>
-
-          <FlyerEditor
+      {/* SECTION 2: FLYER STUDIO PNG + AD COPIES */}
+      {activeSection === 'flyers' && (
+        <div className="space-y-6">
+          <AdminFlyerPresetsAndCopy
             flyerData={flyerData}
             setFlyerData={setFlyerData}
-            onPreviewFlyer={onPreviewFlyer}
+            theme={theme}
+            format={format}
             onSaveConfig={onSaveConfig}
           />
-        </div>
 
-        {/* Live preview */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="bg-white border border-stone-300 rounded-3xl p-6 space-y-4 shadow-md lg:sticky lg:top-24">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider">Vista previa del anuncio</h2>
-              <button
-                onClick={onPreviewFlyer}
-                className="flex items-center space-x-1.5 text-xs font-bold text-[#4a5d4a] hover:underline transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Ir al inicio</span>
-              </button>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="bg-white border border-stone-300 rounded-3xl p-6 space-y-4 shadow-md">
+                <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+                  <h2 className="text-xs font-bold uppercase text-[#4a5d4a] tracking-wider flex items-center space-x-2">
+                    <Palette className="w-4 h-4" aria-hidden="true" />
+                    <span>Formato y tema del flyer</span>
+                  </h2>
+                  <Sparkles className="w-4 h-4 text-[#4a5d4a]" aria-hidden="true" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <fieldset>
+                    <legend className="block font-bold text-stone-700 mb-1.5">Formato de imagen</legend>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {FORMAT_OPTIONS.map(fmt => (
+                        <button
+                          key={fmt.id}
+                          type="button"
+                          onClick={() => setFormat(fmt.id)}
+                          aria-pressed={format === fmt.id}
+                          className={`py-2 px-2 rounded-sm font-bold border transition cursor-pointer ${
+                            format === fmt.id
+                              ? 'bg-[#4a5d4a] text-white border-[#4a5d4a]'
+                              : 'bg-[#fcf9f8] text-stone-800 border-stone-300 hover:bg-stone-100'
+                          }`}
+                        >
+                          {fmt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend className="block font-bold text-stone-700 mb-1.5">Tema de color</legend>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {THEME_OPTIONS.map(t => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setTheme(t.id)}
+                          aria-pressed={theme === t.id}
+                          className={`py-2 px-2 rounded-sm font-bold border transition cursor-pointer ${
+                            theme === t.id
+                              ? 'bg-[#4a5d4a] text-white border-[#4a5d4a]'
+                              : 'bg-[#fcf9f8] text-stone-800 border-stone-300 hover:bg-stone-100'
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+
+              <FlyerEditor
+                flyerData={flyerData}
+                setFlyerData={setFlyerData}
+                onPreviewFlyer={onPreviewFlyer}
+                onSaveConfig={onSaveConfig}
+              />
             </div>
-            <div className="flex justify-center p-4 bg-[#fcf9f8] rounded-2xl border border-stone-200 overflow-x-auto">
-              <PremiumFlyerCard flyerData={flyerData} theme={theme} format={format} />
+
+            <div className="lg:col-span-6 space-y-4">
+              <div className="bg-white border border-stone-300 rounded-3xl p-6 space-y-4 shadow-md lg:sticky lg:top-24">
+                <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+                  <h2 className="text-sm font-bold uppercase tracking-wider">Vista previa del anuncio</h2>
+                  <button
+                    onClick={onPreviewFlyer}
+                    className="flex items-center space-x-1.5 text-xs font-bold text-[#4a5d4a] hover:underline transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Ir al inicio</span>
+                  </button>
+                </div>
+                <div className="flex justify-center p-4 bg-[#fcf9f8] rounded-2xl border border-stone-200 overflow-x-auto">
+                  <PremiumFlyerCard flyerData={flyerData} theme={theme} format={format} />
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* SECTION 3: CAMPAIGNS, QR & ANALYTICS */}
+      {activeSection === 'campaigns' && <AdminCampaignsTab />}
+
+      {/* SECTION 4: GOOGLE SHEETS CONNECTOR */}
+      {activeSection === 'sheets' && <AdminSheetsConnectorTab />}
     </motion.div>
   );
 };
