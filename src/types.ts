@@ -38,6 +38,7 @@ export interface SystemModule {
   title: string;
   rubro:
     | 'gastronomia'
+    | 'ciberdelitos-asesoria'
     | 'personal-rrhh'
     | 'webs-servicios'
     | 'indumentaria'

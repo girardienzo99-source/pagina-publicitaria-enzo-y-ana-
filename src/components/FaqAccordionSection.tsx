@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HelpCircle, ChevronDown, Search, CheckCircle, MessageCircle } from 'lucide-react';
+import { getWhatsAppUrl } from '../lib/whatsapp';
 
 interface FaqItem {
   id: string;
-  category: 'proceso' | 'tecnico' | 'pagos' | 'soporte';
+  category: 'proceso' | 'tecnico' | 'pagos' | 'soporte' | 'ciberseguridad';
   question: string;
   answer: string;
 }
@@ -13,7 +14,7 @@ interface FaqAccordionSectionProps {
   phone: string;
 }
 
-export const FaqAccordionSection: React.FC<FaqAccordionSectionProps> = ({ phone }) => {
+export const FaqAccordionSection: React.FC<FaqAccordionSectionProps> = () => {
   const [openId, setOpenId] = useState<string | null>('faq1');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
@@ -53,6 +54,18 @@ export const FaqAccordionSection: React.FC<FaqAccordionSectionProps> = ({ phone 
       category: 'tecnico',
       question: '¿Puedo usar mi lector de código de barras, impresora térmica o balanza?',
       answer: 'Totalmente. Nuestros programas son compatibles con cualquier lector de código de barras USB/Bluetooth, impresoras térmicas (58mm y 80mm), comanderas, cajones de dinero automáticos y balanzas de peso por puerto serie/USB.'
+    },
+    {
+      id: 'faq7',
+      category: 'ciberseguridad',
+      question: '¿En qué consiste el servicio de Investigación de Ciberdelitos y Evidencia Digital?',
+      answer: 'Brindamos asistencia técnica confidencial ante estafas virtuales, suplantación de identidad, accesos no autorizados a cuentas/correos, phishing y fraudes comerciales. Realizamos análisis de fuentes abiertas (OSINT), trazabilidad técnica del incidente y elaboración de informes claros de preservación de indicios digitales para particulares, empresas y estudios jurídicos.'
+    },
+    {
+      id: 'faq8',
+      category: 'ciberseguridad',
+      question: '¿Cómo funcionan los Asesoramientos Tecnológicos y de Ciberseguridad?',
+      answer: 'Analizamos el estado actual de tu comercio, empresa o estudio: protegemos tus cuentas críticas (WhatsApp, redes, banca, correos y servidores), auditamos vulnerabilidades en tu sitio web y te asesoramos paso a paso para digitalizar procesos sin compras innecesarias ni riesgos operativos.'
     }
   ];
 
@@ -138,7 +151,7 @@ export const FaqAccordionSection: React.FC<FaqAccordionSectionProps> = ({ phone 
 
       <div className="pt-4 text-center">
         <a
-          href={`https://wa.me/549${phone}?text=Hola%20Anah%C3%AD%20y%20Enzo!%20Tengo%20una%20consulta%20adicional%20sobre%20los%20programas.`}
+          href={getWhatsAppUrl('Hola Anahí y Enzo! Tengo una consulta sobre sus servicios de software, investigación de ciberdelitos o asesoramiento.', 'enzo')}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center space-x-2 text-xs font-bold text-[#4a5d4a] hover:underline cursor-pointer"

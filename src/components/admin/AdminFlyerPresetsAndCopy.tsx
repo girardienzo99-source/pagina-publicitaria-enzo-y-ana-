@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
-import { Download, Sparkles, Copy, Check, Megaphone } from 'lucide-react';
+import { Download, Sparkles, Copy, Check, Megaphone, Loader2 } from 'lucide-react';
 import type { FlyerData, FlyerFormat, FlyerTheme } from '../../types';
 import { exportFlyerAsPng } from '../../lib/flyerPngExporter';
 import { PUBLIC_SITE_URL } from '../../lib/sheetsDb';
@@ -19,93 +19,117 @@ const RUBRO_PRESETS: {
   patch: Partial<FlyerData>;
 }[] = [
   {
-    id: 'agencia-general',
-    label: 'Multirrubro Agencia',
+    id: 'estudio-integral',
+    label: 'Estudio Integral (Software + Ciberdelitos + Asesoría)',
     patch: {
-      promoBadge: 'DISEÑO DIGITAL & SOFTWARE A MEDIDA',
-      hookTitle: 'EL SISTEMA QUE TU NEGOCIO NECESITA, SIN COMISIONES',
-      slogan: 'Punto de venta, stock, facturación ARCA, cartas QR, fichaje de personal y páginas web comerciales.',
+      promoBadge: 'ESTUDIO DE SOFTWARE, CIBERSEGURIDAD & CONSULTORÍA',
+      hookTitle: 'Software a Medida, Investigación de Ciberdelitos & Asesoramiento Profesional',
+      slogan: 'Desarrollamos sistemas comerciales y sitios web, investigamos estafas y ciberdelitos con preservación de evidencia digital, y asesoramos a empresas, estudios y particulares.',
       mainServices: [
-        'Páginas Web Comerciales & Tiendas Online',
-        'Sistemas Gastronómicos, Cafeterías & Carta QR',
-        'Control de Fichaje y Horas de Personal en Sheets',
-        'Facturación Electrónica ARCA (ex AFIP) A, B y C',
-        'Control de Stock, Talles y Código de Barras',
-        'Turnero Online 24/7 & Historias Clínicas',
+        'Sistemas a Medida, Punto de Venta (POS), Stock & Facturación ARCA',
+        'Investigación de Ciberdelitos, Estafas Virtuales & Evidencia OSINT',
+        'Asesoramiento Tecnológico, Consultoría IT & Auditoría de Seguridad',
+        'Sistemas Gastronómicos, Cafeterías, Comandas & Carta Digital QR',
+        'Reloj de Fichaje de Personal & Liquidación de Horas en Sheets',
+        'Páginas Web Comerciales, Tiendas Online & Turneros 24/7',
       ],
-      callToAction: 'PEDÍ TU DEMO Y PRESUPUESTO SIN CARGO POR WHATSAPP',
+      guaranteeText: 'Confidencialidad estricta • Diagnóstico inicial y presupuesto sin cargo',
+      callToAction: 'CONTACTO DIRECTO & CONFIDENCIAL POR WHATSAPP',
+    },
+  },
+  {
+    id: 'ciberdelitos-forense',
+    label: 'Investigación de Ciberdelitos & Ciberseguridad',
+    patch: {
+      promoBadge: 'INVESTIGACIÓN DIGITAL • OSINT • CIBERSEGURIDAD',
+      hookTitle: 'Investigación Técnica de Ciberdelitos, Estafas Virtuales & Evidencia Digital',
+      slogan: 'Asistencia técnica confidencial para víctimas de fraudes digitales, empresas y estudios jurídicos. Trazabilidad de incidentes, protección de cuentas y prevención.',
+      mainServices: [
+        'Investigación Técnica de Estafas Virtuales, Phishing y Fraudes',
+        'Rastreo e Inteligencia de Fuentes Abiertas (OSINT) y Trazabilidad',
+        'Informes Técnicos y Preservación de Evidencia Digital p/ Estudios',
+        'Recuperación, Blindaje y Protección de Cuentas, Redes y Correos',
+        'Auditoría de Vulnerabilidades en Sitios Web y Sistemas Comerciales',
+        'Capacitación Preventiva Antifraude para Empresas y Equipos',
+      ],
+      guaranteeText: 'Reserva y confidencialidad absoluta en cada consulta',
+      callToAction: 'CONSULTA TÉCNICA CONFIDENCIAL POR WHATSAPP',
+    },
+  },
+  {
+    id: 'asesoramiento-it',
+    label: 'Asesoramientos Tecnológicos & Consultoría',
+    patch: {
+      promoBadge: 'CONSULTORÍA IT & TRANSFORMACIÓN DIGITAL PARA EMPRESAS',
+      hookTitle: 'Asesoramiento Tecnológico Profesional para Ordenar y Proteger tu Negocio',
+      slogan: 'Diagnosticamos tus procesos, elegimos e implementamos la tecnología exacta que tu empresa necesita, aseguramos tus datos y capacitamos a tu equipo.',
+      mainServices: [
+        'Diagnóstico Integral de Procesos Comerciales y Administrativos',
+        'Asesoramiento en Elección e Implementación de Software y Equipos',
+        'Auditoría de Seguridad Digital, Backups y Control de Accesos',
+        'Automatización de Planillas, Reportes y Flujos en Google Sheets',
+        'Vinculación Fiscal con Facturación Electrónica ARCA (ex AFIP)',
+        'Capacitación Práctica al Personal y Soporte Técnico Directo',
+      ],
+      guaranteeText: 'Acompañamiento directo de los especialistas sin intermediarios',
+      callToAction: 'AGENDÁ UNA REUNIÓN DE ASESORAMIENTO POR WHATSAPP',
     },
   },
   {
     id: 'gastronomia-qr',
     label: 'Gastronomía & Carta QR',
     patch: {
-      promoBadge: 'ESPECIAL RESTAURANTES, BARES, CAFÉS & PIZZERÍAS',
-      hookTitle: 'COMANDAS, SALÓN Y CARTA QR CON 0% DE COMISIÓN',
-      slogan: 'Agilizá tus mesas, actualizá precios en 10 segundos desde el celular y recibí pedidos directos a cocina.',
+      promoBadge: 'RESTAURANTES • BARES • CAFETERÍAS • PIZZERÍAS',
+      hookTitle: 'Gestión Gastronómica, Comandas a Cocina & Carta Digital QR sin Comisiones',
+      slogan: 'Agilizá la atención de tu salón, actualizá precios en segundos desde el celular y controlá caja y turnos de personal desde un solo lugar.',
       mainServices: [
-        'Mapa de Mesas Interactivo y Mozos desde Celular/Tablet',
-        'Comandas Directas a Cocina y Barra al Instante',
-        'Carta Digital QR Autoadministrable sin Comisiones',
-        'Módulo Delivery, Take-Away y Mitad/Mitad Pizzerías',
-        'Arqueo de Caja por Turno y Facturación ARCA',
-        'Reloj de Fichaje de Mozos y Cocina Integrado',
+        'Mapa de Mesas Interactivo y Toma de Comandas en Celular/Tablet',
+        'Despacho Instantáneo de Pedidos a Cocina y Barra',
+        'Carta Digital QR Autoadministrable con 0% de Comisión',
+        'Módulo Delivery, Retiro en Mostrador y Pizzerías Mitad/Mitad',
+        'Arqueo de Caja por Turno y Facturación Electrónica ARCA',
+        'Reloj de Fichaje de Mozos y Personal Sincronizado a Sheets',
       ],
-      callToAction: 'SOLICITÁ UNA DEMO DE 1 MINUTO PARA TU LOCAL GASTRONÓMICO',
-    },
-  },
-  {
-    id: 'fichaje-personal',
-    label: 'Fichaje & Horas Personal',
-    patch: {
-      promoBadge: 'NUEVO SISTEMA DE ASISTENCIA & LIQUIDACIÓN DE HORAS',
-      hookTitle: 'CONTROLÁ INGRESOS Y HORAS DE TU EQUIPO EN VIVO',
-      slogan: 'Olvidate de anotar horarios en papel: tus empleados fichan con PIN y las horas se calculan solas en Google Sheets.',
-      mainServices: [
-        'Reloj de Fichaje Rápido con PIN Personal por Empleado',
-        'Registro Exacto de Entrada, Descansos y Salida',
-        'Vista Privada "Mis Horas" (Día, Semana, Quincena y Mes)',
-        'Sincronización Automática en Tiempo Real con Google Sheets',
-        'Exportación Directa a PDF y Excel para Liquidar Sueldos',
-        'Funciona en Cualquier Tablet, PC o Celular del Local',
-      ],
-      callToAction: 'PEDÍ TU DEMO GRATUITA Y ORDENÁ LOS HORARIOS DE TU EQUIPO',
+      guaranteeText: 'Instalación en el local, carga de carta inicial y capacitación incluida',
+      callToAction: 'SOLICITÁ UNA DEMOSTRACIÓN REAL PARA TU LOCAL',
     },
   },
   {
     id: 'comercios-arca',
     label: 'Comercios, Stock & ARCA',
     patch: {
-      promoBadge: 'FERRETERÍAS • REPUESTOS • INDUMENTARIA • ALMACENES',
-      hookTitle: 'COBRÁ EN SEGUNDOS Y CONTROLÁ TU STOCK AL DÍA',
-      slogan: 'Caja rápida con código de barras, listas de precios, cuentas corrientes y facturación electrónica ARCA en 1 clic.',
+      promoBadge: 'FERRETERÍAS • REPUESTOS • INDUMENTARIA • COMERCIOS',
+      hookTitle: 'Punto de Venta Ágil, Control de Stock Exacto & Facturación ARCA',
+      slogan: 'Cobrá en segundos con lector de código de barras, administrá cuentas corrientes y mantené tu inventario y precios al día.',
       mainServices: [
-        'Punto de Venta Ágil con Lector de Código de Barras',
-        'Facturación Electrónica ARCA (ex AFIP) A, B y C Oficial',
-        'Control de Stock, Alertas de Faltantes y Talles/Colores',
-        'Cuentas Corrientes de Clientes y Presupuestos PDF',
-        'Catálogo Web Conectado a tu WhatsApp de Ventas',
-        'Actualización Masiva de Precios por Proveedor o Rubro',
+        'Punto de Venta Rápido con Lector de Código de Barras y Balanzas',
+        'Facturación Electrónica ARCA (ex AFIP) A, B y C en 1 Clic',
+        'Control de Stock en Tiempo Real, Talles, Colores y Depósitos',
+        'Cuentas Corrientes de Clientes y Emisión de Presupuestos PDF',
+        'Catálogo Web Conectado Directo a tu WhatsApp Comercial',
+        'Actualización Masiva de Listas de Precios por Proveedor',
       ],
-      callToAction: 'ESCRIBINOS Y DEJÁ ATRÁS LAS PLANILLAS Y EL CUADERNO',
+      guaranteeText: 'Funciona sin comisiones por venta y con soporte directo',
+      callToAction: 'PEDÍ TU DEMO Y PRESUPUESTO A MEDIDA POR WHATSAPP',
     },
   },
   {
-    id: 'webs-oficios-salud',
-    label: 'Webs Empresas & Salud',
+    id: 'fichaje-personal',
+    label: 'Fichaje & Horas Personal',
     patch: {
-      promoBadge: 'PÁGINAS WEB PROFESIONALES & TURNEROS ONLINE 24/7',
-      hookTitle: 'APARECÉ EN GOOGLE Y RECIBÍ CLIENTES TODOS LOS DÍAS',
-      slogan: 'Sitios web rápidos y modernos para empresas de servicios, oficios, estudios profesionales y consultorios.',
+      promoBadge: 'CONTROL DE ASISTENCIA & LIQUIDACIÓN DE HORAS',
+      hookTitle: 'Reloj de Fichaje Digital & Conteo Automático de Horas en Google Sheets',
+      slogan: 'Tus empleados registran ingreso, descansos y salida con su PIN individual, y el sistema calcula las horas exactas del día y la quincena sin errores.',
       mainServices: [
-        'Páginas Web Comerciales Adaptadas 100% a Celulares',
-        'Posicionamiento SEO Local en Google para Río Cuarto',
-        'Turnero Online 24/7 para Consultorios, Odontología y Estética',
-        'Historias Clínicas Digitales y Recordatorios a Pacientes',
-        'Galería de Trabajos Realizados y Formulario Directo',
-        'Integración con WhatsApp e Instagram para Cerrar Ventas',
+        'Fichaje Rápido con PIN Personal desde Tablet, PC o Celular',
+        'Registro Exacto de Entrada, Pausas de Descanso y Egreso',
+        'Vista Privada "Mis Horas" para Consulta de Cada Trabajador',
+        'Sincronización Automática en Vivo con tu Planilla Google Sheets',
+        'Reportes Diarios, Semanales y Quincenales en PDF y Excel',
+        'Control de Puntualidad y Turnos Cortados o Rotativos',
       ],
-      callToAction: 'CONSULTÁ HOY Y PROFESIONALIZÁ LA PRESENCIA DE TU NEGOCIO',
+      guaranteeText: 'Listo para usar en minutos sin comprar relojes biométricos costosos',
+      callToAction: 'SOLICITÁ UNA DEMO DEL SISTEMA DE FICHAJE',
     },
   },
 ];
@@ -119,6 +143,7 @@ export const AdminFlyerPresetsAndCopy: React.FC<AdminFlyerPresetsAndCopyProps> =
 }) => {
   const hiddenQrRef = useRef<HTMLDivElement>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   const applyPreset = async (patch: Partial<FlyerData>) => {
     const next = { ...flyerData, ...patch };
@@ -126,31 +151,36 @@ export const AdminFlyerPresetsAndCopy: React.FC<AdminFlyerPresetsAndCopyProps> =
     await onSaveConfig(next);
   };
 
-  const handleDownloadPng = () => {
-    const qrCanvas = hiddenQrRef.current?.querySelector('canvas') || null;
-    exportFlyerAsPng(flyerData, theme, format, qrCanvas);
+  const handleDownloadPng = async () => {
+    setIsExporting(true);
+    try {
+      const qrCanvas = hiddenQrRef.current?.querySelector('canvas') || null;
+      await exportFlyerAsPng(flyerData, theme, format, qrCanvas);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const adCopies = [
     {
-      id: 'ig-ads',
-      title: 'Texto para Anuncio de Instagram / Facebook Ads',
-      text: `¿Todavía anotás pedidos, horarios o stock en cuadernos y planillas? 📒➡️💻\n\nEn Río Cuarto Web desarrollamos el sistema o la página web a la medida exacta de tu negocio:\n✅ Punto de venta rápido, control de stock y facturación ARCA (ex AFIP)\n✅ Comandas gastronómicas y Carta Digital QR con 0% de comisión\n✅ Reloj de fichaje de personal con cálculo automático de horas en Google Sheets\n✅ Páginas web comerciales y turneros online 24/7\n\nTrato directo con quienes lo programan (Anahí Gilardi & Enzo Girardi), instalación guiada y presupuesto sin cargo.\n\n📲 Pedí tu demo gratuita acá 👉 ${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=ads&utm_campaign=anuncio_principal`,
+      id: 'ig-integral',
+      title: 'Anuncio Integral (Software + Ciberdelitos + Asesoramiento)',
+      text: `Tecnología profesional, seguridad y desarrollo a medida en Río Cuarto y todo el país.\n\nEn Río Cuarto Web (Anahí Gilardi & Enzo Girardi) trabajamos en 3 áreas especializadas:\n1️⃣ Desarrollo de Software y Webs a Medida: punto de venta, stock, facturación ARCA, cartas QR, fichaje de personal y sitios comerciales sin comisiones.\n2️⃣ Investigación de Ciberdelitos y Ciberseguridad: asistencia técnica confidencial ante estafas virtuales, suplantación de identidad, trazabilidad OSINT, preservación de evidencia digital y auditorías preventivas.\n3️⃣ Asesoramiento Tecnológico: diagnóstico y modernización digital para comercios, empresas, estudios jurídicos y particulares.\n\n📲 Consulta directa y confidencial:\n👉 ${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=ads&utm_campaign=estudio_integral`,
     },
     {
-      id: 'reel-copy',
-      title: 'Descripción para Reel / Post con Hashtags',
-      text: `Así se ve un negocio ordenado y vendiendo sin fricciones 🚀\n\nDesarrollamos software y páginas web a medida en Río Cuarto y para todo el país:\n• Gastronomía, cafeterías y carta QR\n• Control de fichaje y horas de empleados\n• Comercios, indumentaria, ferreterías y facturación ARCA\n• Consultorios, turneros 24/7 y webs para empresas\n\nSin comisiones por venta. Soporte directo.\n💬 Comentá "DEMO" o entrá al link de nuestra bio: ${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=reel&utm_campaign=reel_organico\n\n#RioCuarto #Cordoba #SoftwareAMedida #PymesArgentina #PuntoDeVenta #FacturacionARCA #Gastronomia #ControlDePersonal #DiseñoWeb`,
+      id: 'ciberdelitos-copy',
+      title: 'Publicación Especial: Investigación de Ciberdelitos & Asesoría',
+      text: `¿Sufriste una estafa virtual, acceso no autorizado a tus cuentas o querés blindar la seguridad digital de tu empresa? 🛡️\n\nBrindamos servicio técnico confidencial de Investigación de Ciberdelitos y Asesoramiento en Ciberseguridad:\n• Análisis técnico de fraudes digitales, phishing y suplantación de identidad\n• Rastreo OSINT y preservación de evidencia digital para denuncias y estudios jurídicos\n• Blindaje de cuentas críticas (WhatsApp, correos corporativos, redes y sistemas)\n• Auditoría preventiva de sitios web y servidores\n\nAtención directa y reservada con nuestros especialistas.\n👉 ${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=post&utm_campaign=ciberdelitos_asesoria\n\n#Ciberseguridad #Ciberdelitos #InformaticaForense #OSINT #PrevencionDeEstafas #RioCuarto #Cordoba #AsesoramientoTecnologico`,
     },
     {
       id: 'wa-difusion',
-      title: 'Mensaje para Difusión / Prospección por WhatsApp',
-      text: `¡Hola! ¿Cómo estás? Te escribimos de *Río Cuarto Web* (Anahí Gilardi y Enzo Girardi, programadores).\n\nEstamos ayudando a comercios y empresas locales a ordenar sus ventas y tiempos con sistemas hechos a medida (punto de venta, stock, facturación ARCA, carta digital QR, fichaje de horas de personal y páginas web comerciales), *sin comisiones mensuales por venta*.\n\nAcá podés ver ejemplos reales y pedir una demo gratuita de 1 minuto para tu rubro:\n👉 ${PUBLIC_SITE_URL}?utm_source=whatsapp&utm_medium=difusion&utm_campaign=difusion_directa`,
+      title: 'Mensaje Formal para WhatsApp (Empresas, Comercios y Estudios)',
+      text: `Hola, ¿cómo estás? Te escribimos de *Río Cuarto Web* (Anahí Gilardi y Enzo Girardi).\n\nQueríamos comentarte que además de desarrollar *sistemas de gestión a medida, facturación ARCA, control de horas de personal y páginas web comerciales*, incorporamos nuestra área formal de *Investigación Digital de Ciberdelitos y Asesoramiento Tecnológico / Ciberseguridad* para empresas, estudios y particulares.\n\nPodés ver todos nuestros servicios y solicitar asesoramiento o una demo sin cargo en nuestra web:\n👉 ${PUBLIC_SITE_URL}?utm_source=whatsapp&utm_medium=difusion&utm_campaign=servicios_completos`,
     },
     {
       id: 'wa-estado',
-      title: 'Texto Corto para Estado de WhatsApp / Historia',
-      text: `💻 ¿Querés automatizar tu comercio, controlar horas de tu personal o tener tu web profesional sin pagar comisiones? Pedí tu demo sin cargo en Río Cuarto Web 👉 ${PUBLIC_SITE_URL}?utm_source=whatsapp&utm_medium=estados&utm_campaign=estado_corto`,
+      title: 'Texto Breve para Estado de WhatsApp / Historia Instagram',
+      text: `Software a Medida • Investigación de Ciberdelitos • Asesoramiento Tecnológico y Ciberseguridad.\nAtención directa y confidencial — Anahí Gilardi & Enzo Girardi.\n👉 ${PUBLIC_SITE_URL}?utm_source=whatsapp&utm_medium=estados&utm_campaign=estado_estudio`,
     },
   ];
 
@@ -166,19 +196,18 @@ export const AdminFlyerPresetsAndCopy: React.FC<AdminFlyerPresetsAndCopyProps> =
 
   const formatDimensionsLabel =
     format === 'poster-story'
-      ? 'Story / Reel HD (1080×1920 px)'
+      ? 'Story / Reel HD (1080×1920)'
       : format === 'square-post'
-        ? 'Post Cuadrado HD (1080×1080 px)'
+        ? 'Post Cuadrado HD (1080×1080)'
         : format === 'business-card'
-          ? 'Tarjeta Comercial HD (1200×680 px)'
-          : 'Banner Horizontal HD (1600×900 px)';
+          ? 'Tarjeta Ejecutiva HD (1200×680)'
+          : 'Flyer Horizontal HD (1600×1040)';
 
   return (
     <div className="space-y-6">
-      {/* Hidden QR canvas used for crisp PNG composition */}
       <div ref={hiddenQrRef} className="hidden" aria-hidden="true">
         <QRCodeCanvas
-          value={flyerData.qrUrl || `${PUBLIC_SITE_URL}?utm_source=qr_folleto&utm_medium=flyer_png&utm_campaign=flyer_descargado`}
+          value={flyerData.qrUrl || `${PUBLIC_SITE_URL}?utm_source=qr_folleto&utm_medium=flyer_png&utm_campaign=flyer_oficial`}
           size={360}
           level="H"
           bgColor="#FFFFFF"
@@ -187,25 +216,25 @@ export const AdminFlyerPresetsAndCopy: React.FC<AdminFlyerPresetsAndCopyProps> =
         />
       </div>
 
-      {/* Quick Presets + HD PNG Download Bar */}
       <div className="bg-white border border-stone-300 rounded-3xl p-6 shadow-md space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-4">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-[#1e1b1b] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#4a5d4a]" />
-              <span>Plantillas Publicitarias por Rubro + Descarga PNG HD</span>
+              <span>Plantillas Realistas del Flyer + Descarga PNG con Fotografías Reales</span>
             </h2>
             <p className="text-xs text-stone-600 mt-0.5">
-              Elegí un rubro para cargar el anuncio al instante y descargalo en alta definición listo para Instagram o WhatsApp.
+              Seleccioná una línea de servicio para actualizar el diseño del flyer y descargalo en calidad de imprenta/redes.
             </p>
           </div>
 
           <button
             type="button"
-            onClick={handleDownloadPng}
-            className="px-5 py-3 rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 shrink-0 cursor-pointer"
+            disabled={isExporting}
+            onClick={() => void handleDownloadPng()}
+            className="px-5 py-3 rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 shrink-0 cursor-pointer"
           >
-            <Download className="w-4 h-4" />
+            {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             <span>Descargar {formatDimensionsLabel}</span>
           </button>
         </div>
@@ -218,18 +247,17 @@ export const AdminFlyerPresetsAndCopy: React.FC<AdminFlyerPresetsAndCopyProps> =
               onClick={() => void applyPreset(preset.patch)}
               className="px-3.5 py-2 rounded-full bg-[#fcf9f8] hover:bg-[#4a5d4a] hover:text-white text-[#1e1b1b] border border-stone-300 text-xs font-bold transition cursor-pointer"
             >
-              ⚡ {preset.label}
+              {preset.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Ready-to-copy Ad Texts */}
       <div className="bg-white border border-stone-300 rounded-3xl p-6 shadow-md space-y-4">
         <div className="border-b border-stone-200 pb-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-[#1e1b1b] flex items-center gap-2">
             <Megaphone className="w-4 h-4 text-[#4a5d4a]" />
-            <span>Textos Publicitarios Listos para Copiar y Publicar (con Links Medibles)</span>
+            <span>Textos Publicitarios Listos para Copiar (Software, Ciberdelitos &amp; Asesoramiento)</span>
           </h3>
         </div>
 

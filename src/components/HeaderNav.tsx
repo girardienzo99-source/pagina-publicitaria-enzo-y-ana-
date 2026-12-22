@@ -66,7 +66,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 </span>
               </div>
               <p className="text-xs text-[#4a5d4a] font-bold tracking-wider uppercase hidden sm:block">
-                Diseño Digital a Medida • Anahí Gilardi & Enzo Girardi
+                Software a Medida • Ciberseguridad &amp; Asesoría • Anahí &amp; Enzo
               </p>
             </div>
           </div>

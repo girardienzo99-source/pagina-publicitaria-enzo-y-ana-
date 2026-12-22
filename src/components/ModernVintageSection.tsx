@@ -20,7 +20,8 @@ import {
   Globe,
   QrCode,
   Stethoscope,
-  ShoppingBag
+  Lock,
+  Briefcase
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../lib/whatsapp';
 import { trackAdEvent } from '../lib/sheetsDb';
@@ -33,6 +34,7 @@ import { QuickLeadFormSection } from './QuickLeadFormSection';
 import sistemaGastronomicoLaptopImg from '../assets/sistema_gastronomico_laptop.webp';
 import posGastronomicoImg from '../assets/pos_gastronomico.webp';
 import ferreteriaImg from '../assets/ferreteria.webp';
+import ciberdelitosAsesoriaImg from '../assets/ciberdelitos_asesoria.webp';
 
 interface ModernVintageSectionProps {
   phone: string;
@@ -99,19 +101,18 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
       <section className="space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4a5d4a]/10 text-[#4a5d4a] border border-[#4a5d4a]/20 text-[11px] font-bold uppercase tracking-[0.18em]">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4a5d4a]/10 text-[#4a5d4a] border border-[#4a5d4a]/20 text-[11px] font-bold uppercase tracking-[0.16em]">
               <Sparkles className="w-3.5 h-3.5" />
-              Software para comercios
+              Software a Medida · Ciberseguridad · Asesoría
             </span>
 
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#1e1b1b]">
-              El sistema que tu negocio necesita,{' '}
-              <span className="text-[#4a5d4a] italic font-normal">hecho a medida.</span>
+              Tecnología, seguridad digital y sistemas{' '}
+              <span className="text-[#4a5d4a] italic font-normal">hechos a medida.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#1e1b1b]/75 leading-relaxed max-w-lg">
-              Punto de venta, stock, facturación ARCA, carta digital QR, control de fichaje de personal y páginas web comerciales.
-              Sin comisiones por venta y con soporte directo de quienes lo programan.
+              Desarrollamos software comercial, facturación ARCA, cartas QR y sitios web; realizamos investigación técnica de ciberdelitos y brindamos asesoramiento tecnológico confidencial para empresas, estudios y particulares.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -355,22 +356,112 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
           </div>
         </div>
 
+        {/* MÓDULO 04: Investigación de Ciberdelitos, Ciberseguridad & Asesoramientos */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <div className="relative group">
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-[#4a5d4a]/25 via-slate-500/15 to-[#4a5d4a]/25 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition duration-700 -z-10" />
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-b from-[#23272a] via-[#181b1d] to-[#101214] p-1.5 sm:p-2.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.55)] border border-stone-800">
+                <div className="bg-[#1e2224] px-4 py-2.5 sm:py-3 rounded-t-[1.3rem] border-b border-stone-800 flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ef4444]/80" />
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#f59e0b]/80" />
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#10b981]/80" />
+                  </div>
+                  <div className="hidden sm:flex items-center space-x-2 bg-stone-900/90 border border-stone-700/80 px-3 py-1 rounded-full text-[10px] text-stone-300">
+                    <Lock className="w-3 h-3 text-emerald-400" />
+                    <span className="font-mono text-stone-300">OSINT · Evidencia Digital · Auditoría</span>
+                  </div>
+                  <span className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-stone-200">
+                    Confidencial
+                  </span>
+                </div>
+
+                <div className="relative aspect-[16/9] sm:aspect-[2.05/1] w-full bg-stone-950 overflow-hidden rounded-b-[1.3rem]">
+                  <img
+                    src={ciberdelitosAsesoriaImg}
+                    alt="Investigación de Ciberdelitos, Auditoría de Ciberseguridad y Asesoramiento Tecnológico"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-3 py-1.5 rounded-full border border-white/20 text-white text-[10px] sm:text-xs font-medium flex items-center space-x-2 shadow-xl backdrop-blur-md bg-black/60">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                    <span className="tracking-wide">Investigación Digital, Prevención &amp; Consultoría</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-4 order-1 lg:order-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#4a5d4a]/15 text-[#4a5d4a] text-[11px] font-bold uppercase tracking-wider">
+              MÓDULO 04 · NUEVA ÁREA
+            </span>
+            <h3 className="font-editorial text-3xl sm:text-4xl font-bold text-[#1e1b1b]">
+              Investigación de Ciberdelitos &amp; Asesoramientos
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1e1b1b]/75 leading-relaxed">
+              Asistencia técnica reservada ante estafas virtuales, suplantación de identidad, accesos no autorizados y fraudes comerciales, junto con asesoramiento tecnológico y auditorías preventivas para empresas, estudios jurídicos y particulares.
+            </p>
+            <ul className="space-y-2 pt-2 text-xs font-semibold text-[#1e1b1b]/90">
+              <li className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-[#4a5d4a] shrink-0" />
+                <span>Trazabilidad OSINT, Análisis de Fraudes e Informes de Evidencia Digital</span>
+              </li>
+              <li className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-[#4a5d4a] shrink-0" />
+                <span>Blindaje de Cuentas Críticas (WhatsApp, Correos, Redes) y Auditoría Web</span>
+              </li>
+              <li className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-[#4a5d4a] shrink-0" />
+                <span>Asesoramiento Tecnológico Personalizado para Empresas y Profesionales</span>
+              </li>
+            </ul>
+            <div className="pt-2">
+              <a
+                href={getWhatsAppUrl('Hola Enzo y Anahí! Quisiera realizar una consulta confidencial sobre investigación de ciberdelitos / asesoramiento tecnológico.', 'enzo')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackAdEvent('clic_whatsapp_enzo', 'Módulo Ciberdelitos & Asesoría')}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white text-xs font-bold uppercase tracking-wider shadow-md transition"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Solicitar consulta confidencial</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Nuevas Líneas & Rubros Especializados */}
         <div className="pt-6 space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#4a5d4a]">
-              Más desarrollos a medida
+              Áreas de práctica &amp; rubros
             </span>
             <h3 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1e1b1b]">
-              Soluciones específicas para cada rubro.
+              Soluciones reales para cada necesidad.
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
+                icon: ShieldCheck,
+                badge: 'CONFIDENCIAL',
+                title: 'Investigación de Ciberdelitos & OSINT',
+                desc: 'Análisis técnico de estafas virtuales, phishing y suplantación de identidad, con preservación documental de evidencia digital para particulares y estudios jurídicos.'
+              },
+              {
+                icon: Briefcase,
+                badge: 'CONSULTORÍA IT',
+                title: 'Asesoramientos Tecnológicos & Ciberseguridad',
+                desc: 'Diagnóstico digital para empresas y comercios, auditoría de vulnerabilidades web, política de backups, blindaje de cuentas y capacitación a equipos.'
+              },
+              {
                 icon: Clock,
-                badge: 'NUEVO',
+                badge: 'RRHH & EQUIPOS',
                 title: 'Fichaje & Control de Horas de Personal',
                 desc: 'Reloj de ingreso, pausas y salida con PIN individual, vista "Mis Horas" para empleados y liquidación automática en vivo en Google Sheets.'
               },
@@ -387,22 +478,10 @@ export const ModernVintageSection: React.FC<ModernVintageSectionProps> = ({
                 desc: 'Sitios profesionales para refrigeración, gráficas, estudios de arquitectura, peluquerías y empresas que buscan captar clientes en Google e Instagram.'
               },
               {
-                icon: ShoppingBag,
-                badge: 'MODA & COMERCIOS',
-                title: 'Indumentaria, Calzado & Catálogo Web',
-                desc: 'Matriz exacta de talles y colores, códigos de barras, catálogo online sincronizado con el stock del local y pedidos directos a WhatsApp.'
-              },
-              {
                 icon: Stethoscope,
-                badge: 'SALUD & ESTÉTICA',
-                title: 'Turnero Online 24/7 & Historias Clínicas',
-                desc: 'Agenda de turnos autogestionable para consultorios, odontología y centros de estética con fichas digitales y recordatorios.'
-              },
-              {
-                icon: Wrench,
-                badge: 'REPUESTOS & TALLERES',
-                title: 'Casas de Repuestos, Talleres & Distribuidoras',
-                desc: 'Buscador rápido de artículos, cuentas corrientes de clientes, órdenes de reparación por patente y presupuestos en PDF.'
+                badge: 'SALUD & COMERCIOS',
+                title: 'Turneros 24/7, Indumentaria & Repuestos',
+                desc: 'Historias clínicas con agenda online, tiendas con matriz de talles/colores y sistemas con cuentas corrientes y presupuestos PDF.'
               }
             ].map(item => {
               const Icon = item.icon;

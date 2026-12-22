@@ -12,7 +12,8 @@ import {
   Wrench, 
   ShoppingCart,
   Clock,
-  Globe
+  Globe,
+  ShieldCheck
 } from 'lucide-react';
 import { portfolioModules } from '../data/portfolioData';
 import { SystemModule } from '../types';
@@ -57,10 +58,10 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ phone, onO
         </div>
 
         <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-[#1e1b1b] tracking-tight">
-          Portafolio de Programas & Sistemas Creados
+          Portafolio de Sistemas, Ciberseguridad &amp; Asesoría
         </h1>
         <p className="text-sm sm:text-base text-[#1e1b1b]/70 max-w-2xl mx-auto font-light leading-relaxed">
-          Explorá los sistemas creados para Gastronomía, Salud, Tiendas de Ropa, Ferreterías, Talleres, Supermercados y ERP Multirrubro funcionando en clientes reales.
+          Explorá nuestros desarrollos a medida para comercios y empresas, junto con nuestra área especializada en Investigación de Ciberdelitos, Auditoría de Seguridad y Asesoramiento Tecnológico.
         </p>
 
         {/* PDF Download Button & WhatsApp Consultation */}
@@ -92,7 +93,8 @@ export const PortfolioShowcase: React.FC<PortfolioShowcaseProps> = ({ phone, onO
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-6 border-t border-stone-200">
           {[
-            { id: 'todos', label: 'Todos los Sistemas', icon: Layers },
+            { id: 'todos', label: 'Todas las Áreas', icon: Layers },
+            { id: 'ciberdelitos-asesoria', label: 'Ciberdelitos & Asesoramientos', icon: ShieldCheck },
             { id: 'gastronomia', label: 'Gastronomía, Cafés & Carta QR', icon: Utensils },
             { id: 'personal-rrhh', label: 'Fichaje & Control de Horas', icon: Clock },
             { id: 'webs-servicios', label: 'Webs Empresas & Oficios', icon: Globe },

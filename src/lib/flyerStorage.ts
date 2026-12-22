@@ -1,7 +1,7 @@
 import type { FlyerData } from '../types';
 import { syncFlyerConfigToSheets } from './sheetsDb';
 
-const STORAGE_KEY = 'rcw_flyer_config_v1';
+const STORAGE_KEY = 'rcw_flyer_config_v2';
 
 export function loadStoredFlyerConfig(defaults: FlyerData): FlyerData {
   try {

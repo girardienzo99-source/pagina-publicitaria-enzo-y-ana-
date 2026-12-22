@@ -15,6 +15,8 @@ import { trackAdEvent } from '../lib/sheetsDb';
 const QUICK_TOPICS = [
   'Punto de Venta & Stock',
   'Facturación ARCA',
+  'Investigación de Ciberdelitos',
+  'Asesoramiento & Ciberseguridad',
   'Carta Digital QR / Gastronomía',
   'Fichaje & Horas de Personal',
   'Página Web Comercial',
@@ -23,13 +25,15 @@ const QUICK_TOPICS = [
 
 const RUBRO_OPTIONS = [
   'Gastronomía / Bar / Cafetería / Pizzería',
+  'Investigación de Ciberdelitos / Estafa Digital / Estudio Jurídico',
+  'Asesoramiento Tecnológico / Auditoría de Ciberseguridad',
   'Control de Personal / Fichaje de Horas',
   'Página Web para Oficios / Servicios / Estudio',
   'Tienda de Ropa / Calzado / Accesorios',
   'Ferretería / Repuestos / Corralón / Taller',
   'Consultorio Médico / Odontología / Estética',
   'Supermercado / Almacén / Distribuidora',
-  'Otro rubro comercial o empresa',
+  'Otro rubro comercial, empresa o particular',
 ];
 
 export const QuickLeadFormSection: React.FC = () => {

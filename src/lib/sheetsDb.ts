@@ -74,7 +74,7 @@ interface QueuedSyncOperation {
 const KEYS = {
   LEADS: 'rcw_crm_leads_v2',
   PROSPECTS: 'rcw_crm_prospects_v2',
-  CAMPAIGNS: 'rcw_ad_campaigns_v2',
+  CAMPAIGNS: 'rcw_ad_campaigns_v3',
   ANALYTICS: 'rcw_ad_analytics_v2',
   QUEUE: 'rcw_sheets_sync_queue_v2',
   CONNECTOR: 'rcw_sheets_connector_v2',
@@ -137,6 +137,17 @@ export const DEFAULT_CAMPAIGNS: AdCampaign[] = [
     targetIndustry: 'Empresas con Personal',
     url: `${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=feed_ads&utm_campaign=fichaje_personal_2026`,
     notes: 'Nuevo sistema de ingreso/egreso con PIN y cálculo automático en Sheets',
+  },
+  {
+    id: 'camp-ciberdelitos',
+    createdAt: '22/12/2026 12:00',
+    name: 'Campaña Investigación Ciberdelitos & Asesoría IT',
+    source: 'instagram',
+    medium: 'post_ads',
+    campaign: 'ciberdelitos_asesoria_2026',
+    targetIndustry: 'Empresas, Estudios Jurídicos y Particulares',
+    url: `${PUBLIC_SITE_URL}?utm_source=instagram&utm_medium=post_ads&utm_campaign=ciberdelitos_asesoria_2026`,
+    notes: 'Investigación técnica de estafas virtuales, evidencia OSINT y asesoramiento en ciberseguridad',
   },
 ];
 
@@ -457,7 +468,7 @@ export async function pullAllFromSheets(): Promise<{ ok: boolean; message: strin
       const flyerRow = payload.configs.find(c => c.clave === 'flyer_config');
       if (flyerRow?.valor_json) {
         try {
-          localStorage.setItem('rcw_flyer_config_v1', flyerRow.valor_json);
+          localStorage.setItem('rcw_flyer_config_v2', flyerRow.valor_json);
         } catch {
           /* ignore */
         }

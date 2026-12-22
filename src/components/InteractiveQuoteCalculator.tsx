@@ -97,6 +97,24 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
       label: 'Múltiples Cajas, Sucursales y Control desde el Celular', 
       desc: 'Monitoreá las ventas y reportes en vivo desde cualquier lugar.',
       didacticNote: '💡 Mirá el cierre de caja de tu negocio desde tu casa en tiempo real.'
+    },
+    { 
+      id: 'investigacion-ciberdelitos', 
+      label: 'Investigación de Ciberdelitos, Estafas Virtuales & Evidencia Digital', 
+      desc: 'Trazabilidad OSINT, análisis técnico de fraudes, suplantación de identidad y preservación documental.',
+      didacticNote: '🛡️ Asistencia técnica confidencial para víctimas de estafas, empresas y estudios jurídicos.'
+    },
+    { 
+      id: 'auditoria-seguridad', 
+      label: 'Auditoría de Ciberseguridad, Protección de Cuentas & Prevención', 
+      desc: 'Revisión de vulnerabilidades en sitios web, redes, correos corporativos, WhatsApp y accesos.',
+      didacticNote: '🛡️ Detectamos brechas antes de que sufras un robo de cuentas, ransomware o pérdida de datos.'
+    },
+    { 
+      id: 'asesoramiento-it', 
+      label: 'Asesoramiento Tecnológico & Consultoría Digital Personalizada', 
+      desc: 'Diagnóstico de procesos, elección de herramientas, capacitación al personal y estrategia digital.',
+      didacticNote: '💡 Acompañamiento profesional directo para modernizar tu empresa sin gastar de más.'
     }
   ];
 
@@ -110,9 +128,17 @@ export const InteractiveQuoteCalculator: React.FC<InteractiveQuoteCalculatorProp
     }
   };
 
-  const estimatedDays = Math.max(3, Math.round(selectedFeatures.length * 1.8));
-  const recommendedModalidad =
-    selectedFeatures.length <= 2
+  const isCyberOrAdvisory =
+    selectedIndustry === 'ciberdelitos-asesoria' ||
+    selectedFeatures.includes('investigacion-ciberdelitos') ||
+    selectedFeatures.includes('auditoria-seguridad');
+
+  const estimatedDays = isCyberOrAdvisory
+    ? Math.max(2, Math.round(selectedFeatures.length * 1.5))
+    : Math.max(3, Math.round(selectedFeatures.length * 1.8));
+  const recommendedModalidad = isCyberOrAdvisory
+    ? 'Consultoría & Investigación Confidencial'
+    : selectedFeatures.length <= 2
       ? 'Plan Inicial Pyme'
       : selectedFeatures.includes('facturacion') || selectedFeatures.includes('comandas-mesas') || selectedFeatures.length <= 4
         ? 'Plan Pro Multicaja & ARCA'

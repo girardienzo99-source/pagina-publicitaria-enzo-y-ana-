@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Layers, MessageCircle, Sparkles, Check } from 'lucide-react';
+import { Layers, MessageCircle, Sparkles, Check, ShieldCheck } from 'lucide-react';
 import { getWhatsAppUrl } from '../lib/whatsapp';
 
 interface PlansAndModalitiesSectionProps {
@@ -176,6 +176,40 @@ export const PlansAndModalitiesSection: React.FC<PlansAndModalitiesSectionProps>
             </motion.div>
           );
         })}
+      </div>
+
+      {/* Specialized Division: Cybercrime Investigation & Technological Advisory */}
+      <div className="bg-white border-2 border-[#4a5d4a]/40 rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="space-y-3 max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4a5d4a] text-white text-[10px] font-bold uppercase tracking-wider">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Área Especializada · Atención Confidencial
+          </span>
+          <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-[#1e1b1b]">
+            Investigación de Ciberdelitos, Ciberseguridad &amp; Asesoramientos IT
+          </h3>
+          <p className="text-xs sm:text-sm text-[#1e1b1b]/75 leading-relaxed">
+            Para particulares, empresas y estudios jurídicos o contables: realizamos análisis técnico de estafas virtuales y fraudes (OSINT), informes de preservación de evidencia digital, blindaje de cuentas vulnerables, auditorías preventivas de sitios web y consultoría tecnológica personalizada.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-[#4a5d4a]">
+            <span className="px-2.5 py-1 rounded bg-[#fcf9f8] border border-stone-200">✓ Reserva profesional estricta</span>
+            <span className="px-2.5 py-1 rounded bg-[#fcf9f8] border border-stone-200">✓ Informes técnicos claros</span>
+            <span className="px-2.5 py-1 rounded bg-[#fcf9f8] border border-stone-200">✓ Modalidad presencial o remota</span>
+          </div>
+        </div>
+
+        <a
+          href={getWhatsAppUrl(
+            'Hola Enzo y Anahí! Quisiera solicitar asesoramiento / consulta confidencial en el área de Ciberseguridad, Investigación de Ciberdelitos o Consultoría IT.',
+            'enzo',
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full lg:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[48px] rounded-sm bg-[#4a5d4a] hover:bg-[#3b4b3b] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition"
+        >
+          <MessageCircle className="w-4 h-4" />
+          <span>Solicitar Consulta Confidencial</span>
+        </a>
       </div>
     </motion.div>
   );

@@ -2,37 +2,36 @@ import { FlyerData, SystemModule, IndustryOption } from '../types';
 import posGastronomicoImg from '../assets/pos_gastronomico.webp';
 import ferreteriaImg from '../assets/ferreteria.webp';
 import sistemaGastronomicoLaptopImg from '../assets/sistema_gastronomico_laptop.webp';
+import ciberdelitosAsesoriaImg from '../assets/ciberdelitos_asesoria.webp';
 
 export const initialFlyerData: FlyerData = {
   developerName: 'Río Cuarto Web',
-  role: 'Diseño Digital a Medida • Anahí Gilardi & Enzo Girardi (Programadores Web & Software)',
-  hookTitle: '¿LENTITUD EN TU NEGOCIO? MULTIPLICÁ TUS VENTAS HOY',
-  slogan: 'Diseño Digital a Medida: Desarrollamos tu sitio web y sistemas que automatizan tu gestión y ordenan tus ventas',
+  role: 'Ingeniería de Software • Investigación de Ciberdelitos • Asesoramiento Tecnológico',
+  hookTitle: 'Software a Medida, Investigación de Ciberdelitos & Asesoramiento Profesional',
+  slogan: 'Desarrollamos sistemas de gestión y sitios web comerciales, realizamos investigación técnica de estafas y ciberdelitos, y brindamos asesoramiento tecnológico confidencial para empresas, estudios y particulares.',
   phone: '5493584860640 / 5493584302024',
   phoneFormatted: 'Anahí: +54 358 486-0640 | Enzo: +54 358 430-2024',
   email: 'anagilardi1234@gmail.com | enzogirardi84@gmail.com',
-  location: 'Río Cuarto / Córdoba • Envíos e Instalación a todo el país',
-  whatsappMessage: 'Hola Anahí y Enzo! Vi la web de Río Cuarto Web y quisiera consultar por un proyecto para mi negocio.',
+  location: 'Río Cuarto, Córdoba • Atención a todo el país',
+  whatsappMessage: 'Hola Anahí y Enzo! Vi el anuncio de Río Cuarto Web y quisiera hacer una consulta.',
   mainServices: [
-    'Páginas Web Comerciales, Landing Pages & Tiendas Online',
-    'Sistemas Gastronómicos, Cafeterías & Carta Digital QR',
-    'Control de Fichaje de Personal, Turnos & Liquidación de Horas',
-    'Facturación Electrónica ARCA (ex AFIP) Automática A / B / C',
-    'Historias Clínicas Digitales & Turnero Online 24/7 para Salud',
-    'Control de Stock, Talles y Catálogo Web para Indumentaria',
-    'Puntos de Venta (POS) para Ferreterías, Repuestos y Supermercados',
-    'Sincronización en Tiempo Real con Google Sheets y Reportes'
+    'Sistemas a Medida, Punto de Venta (POS), Stock & Facturación ARCA',
+    'Investigación de Ciberdelitos, Estafas Virtuales, Fraudes & Análisis OSINT',
+    'Asesoramiento Tecnológico, Consultoría IT & Auditoría de Ciberseguridad',
+    'Sistemas Gastronómicos, Cafeterías, Comandas & Carta Digital QR',
+    'Reloj de Fichaje de Personal, Turnos & Liquidación en Google Sheets',
+    'Páginas Web Comerciales, Tiendas Online & Turneros 24/7 para Salud'
   ],
   keyBenefits: [
-    '100% Personalizado a la medida de tu negocio',
-    'CERO Comisiones por venta ni cuotas abusivas',
-    'Diseño moderno, rápido y adaptado a celulares',
-    'Atención y soporte directo con Anahí Gilardi & Enzo Girardi (Programadores)'
+    'Atención directa y confidencial con Anahí Gilardi & Enzo Girardi',
+    'Sistemas sin comisiones por venta y adaptados a tu rubro',
+    'Informes técnicos claros, preservación de evidencia y prevención real',
+    'Instalación guiada, capacitación al equipo y acompañamiento continuo'
   ],
-  promoBadge: '🔥 ¡DEMO GRATUITA Y ASESORAMIENTO SIN CARGO! 🔥',
-  guaranteeText: 'Garantía total de satisfacción + Instalación y capacitación guiada',
-  qrUrl: 'https://wa.me/5493584860640?text=Hola%20Anah%C3%AD%20y%20Enzo!%20Me%20interesa%20un%20sitio%20web%20o%20programa%20a%20medida.',
-  callToAction: '¡ESCANEÁ EL QR O ESCRIBINOS AHORA MISMO Y ACCEDÉ A TU DEMO!'
+  promoBadge: 'ESTUDIO DE SOFTWARE, CIBERSEGURIDAD & CONSULTORÍA DIGITAL',
+  guaranteeText: 'Confidencialidad estricta • Diagnóstico inicial y presupuesto sin cargo',
+  qrUrl: 'https://riocuarto-web-chi.vercel.app/?utm_source=qr_folleto&utm_medium=flyer_oficial&utm_campaign=estudio_2026',
+  callToAction: 'ESCANEÁ EL CÓDIGO QR O ESCRIBINOS DIRECTO POR WHATSAPP'
 };
 
 export const portfolioModules: SystemModule[] = [
@@ -444,6 +443,76 @@ export const portfolioModules: SystemModule[] = [
         { id: 'ws4', name: 'Peluquería, Barbería & Centro de Estética', category: 'Web + Turnero 24/7', price: 'Agenda Online', status: 'Turnos automáticos', tag: 'Belleza' }
       ]
     }
+  },
+  {
+    id: 'investigacion-ciberdelitos-osint',
+    title: 'Investigación de Ciberdelitos, Estafas Virtuales & Evidencia Digital',
+    rubro: 'ciberdelitos-asesoria',
+    subtitle: 'Análisis Técnico de Fraudes, Trazabilidad OSINT & Informes para Particulares, Empresas y Estudios Jurídicos',
+    description: 'Servicio técnico confidencial especializado en la investigación de estafas virtuales, phishing, suplantación de identidad, accesos indebidos y fraudes comerciales. Analizamos huellas digitales, rastreamos fuentes abiertas (OSINT) y documentamos evidencia técnica clara.',
+    badge: 'CIBERDELITOS & EVIDENCIA DIGITAL',
+    imageUrl: ciberdelitosAsesoriaImg,
+    screenshots: [
+      ciberdelitosAsesoriaImg,
+      sistemaGastronomicoLaptopImg
+    ],
+    features: [
+      'Investigación técnica de estafas bancarias/virtuales, phishing y fraudes en comercio electrónico',
+      'Inteligencia de Fuentes Abiertas (OSINT) sobre perfiles falsos, dominios, correos y suplantación',
+      'Preservación técnica de indicios digitales e informes detallados para estudios jurídicos y denuncias',
+      'Asistencia urgente ante robo o vulneración de WhatsApp, redes sociales y correos corporativos',
+      'Trato directo bajo protocolo estricto de reserva y confidencialidad profesional'
+    ],
+    colorScheme: 'from-slate-950 via-stone-900 to-emerald-950',
+    mockUI: {
+      type: 'saas',
+      metrics: [
+        { label: 'Protocolo', value: 'Confidencial', color: 'text-emerald-400' },
+        { label: 'Metodología', value: 'OSINT & Forense', color: 'text-amber-400' },
+        { label: 'Entregable', value: 'Informe Técnico PDF', color: 'text-cyan-400' }
+      ],
+      items: [
+        { id: 'cb1', name: 'Análisis de Trazabilidad & Huella Digital (OSINT)', category: 'Investigación Técnica', price: 'Confidencial', status: 'Documentado', tag: 'OSINT' },
+        { id: 'cb2', name: 'Preservación de Evidencia Digital p/ Estudios Jurídicos', category: 'Soporte Pericial', price: 'Informe Técnico', status: 'Verificado', tag: 'Legal' },
+        { id: 'cb3', name: 'Investigación de Phishing, Suplantación & Fraude', category: 'Incidentes', price: 'Respuesta Rápida', status: 'Activo', tag: 'Antifraude' },
+        { id: 'cb4', name: 'Recuperación y Blindaje de Cuentas Vulneradas', category: 'Contención', price: '2FA & Accesos', status: 'Protegido', tag: 'Seguridad' }
+      ]
+    }
+  },
+  {
+    id: 'asesoramiento-tecnologico-ciberseguridad',
+    title: 'Asesoramientos Tecnológicos, Auditoría Web & Ciberseguridad',
+    rubro: 'ciberdelitos-asesoria',
+    subtitle: 'Consultoría Profesional para Empresas, Comercios, Estudios Contables/Jurídicos e Instituciones',
+    description: 'Acompañamos a dueños de negocios y profesionales a tomar decisiones tecnológicas seguras y rentables: auditamos la seguridad de sus sistemas y sitios web, protegemos sus datos críticos y ordenamos su operación digital paso a paso.',
+    badge: 'ASESORAMIENTO IT & AUDITORÍA',
+    imageUrl: ciberdelitosAsesoriaImg,
+    screenshots: [
+      ciberdelitosAsesoriaImg,
+      ferreteriaImg
+    ],
+    features: [
+      'Auditoría preventiva de vulnerabilidades en páginas web, tiendas online y servidores',
+      'Blindaje de cuentas empresariales, correos, respaldos automáticos (backups) y permisos',
+      'Diagnóstico y asesoramiento imparcial para modernizar procesos sin gastos innecesarios',
+      'Organización de bases de datos, tableros de control y automatizaciones en Google Sheets',
+      'Capacitación práctica al personal para prevenir engaños virtuales e ingeniería social'
+    ],
+    colorScheme: 'from-stone-900 via-slate-900 to-emerald-950',
+    mockUI: {
+      type: 'saas',
+      metrics: [
+        { label: 'Auditoría Web', value: 'OWASP / SSL', color: 'text-emerald-400' },
+        { label: 'Protección Datos', value: 'Backups + 2FA', color: 'text-cyan-400' },
+        { label: 'Modalidad', value: 'Presencial o Remota', color: 'text-amber-400' }
+      ],
+      items: [
+        { id: 'as1', name: 'Diagnóstico Tecnológico & Hoja de Ruta Digital', category: 'Consultoría Pymes', price: 'A Medida', status: 'Personalizado', tag: 'Estrategia' },
+        { id: 'as2', name: 'Auditoría de Seguridad de Sitios Web & Accesos', category: 'Ciberseguridad', price: 'Informe + Mejoras', status: 'Preventivo', tag: 'Auditoría' },
+        { id: 'as3', name: 'Política de Respaldos & Protección de Cuentas Críticas', category: 'Continuidad', price: 'Blindaje', status: 'Activo', tag: 'Respaldo' },
+        { id: 'as4', name: 'Capacitación Antifraude para Equipos Administrativos', category: 'Prevención', price: 'Taller Práctico', status: 'Disponible', tag: 'Equipos' }
+      ]
+    }
   }
 ];
 
@@ -453,6 +522,12 @@ export const industryOptions: IndustryOption[] = [
     name: 'Gastronomía (Resto, Bar, Cafetería, Pizzería, Rotisería)',
     icon: 'Utensils',
     recommendedFeatures: ['comandas-mesas', 'carta-qr-pedidos', 'pos-rapido', 'facturacion', 'fichaje-horas']
+  },
+  {
+    id: 'ciberdelitos-asesoria',
+    name: 'Investigación de Ciberdelitos, Ciberseguridad o Asesoramiento IT',
+    icon: 'Shield',
+    recommendedFeatures: ['investigacion-ciberdelitos', 'auditoria-seguridad', 'asesoramiento-it']
   },
   {
     id: 'personal-rrhh',

@@ -173,7 +173,7 @@ export const PdfCatalogBrochure: React.FC<PdfCatalogBrochureProps> = ({ flyerDat
                   Río Cuarto Web
                 </h1>
                 <p className="text-xs font-bold text-[#4a5d4a] uppercase tracking-wider">
-                  Diseño Digital a Medida • Anahí Gilardi & Enzo Girardi (Programadores)
+                  Software a Medida • Investigación de Ciberdelitos • Asesoramiento IT
                 </p>
               </div>
             </div>
@@ -191,10 +191,10 @@ export const PdfCatalogBrochure: React.FC<PdfCatalogBrochureProps> = ({ flyerDat
           {/* Hook & Value Headline */}
           <div className="bg-[#4a5d4a] text-white p-5 rounded-2xl shadow-sm text-center">
             <h2 className="font-editorial text-lg sm:text-xl font-bold tracking-wide mb-1">
-              🚀 ¿LENTITUD EN TU NEGOCIO? MULTIPLICÁ TUS VENTAS HOY
+              Ingeniería de Software, Ciberseguridad &amp; Asesoramiento Profesional
             </h2>
             <p className="text-xs sm:text-sm text-stone-100 font-light leading-relaxed">
-              "Diseño Digital a Medida: Desarrollamos tu sitio web y sistemas que automatizan tu gestión y ordenan tus ventas sin comisiones."
+              Desarrollamos sistemas de gestión y sitios web sin comisiones, investigamos ciberdelitos y fraudes digitales con preservación de evidencia, y brindamos consultoría tecnológica directa.
             </p>
           </div>
 
